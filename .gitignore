@@ -1,0 +1,23 @@
+# 学習の記録（この端末だけのもの。外に出さない）
+data.db
+data.db-*
+memory.json
+session-secret.local
+workspace-path.local
+launcher.log
+exhibit-log.jsonl
+
+# 依存パッケージ
+node_modules/
+_node/
+
+# 依存パッケージのキャッシュ（153MB。無ければ npm install にフォールバックする）
+_internal/workspace/_deps/node_modules/
+
+# npm のキャッシュ（学習者の ~/.npm の状態に左右されないようアプリ専用に置く）
+.npm-cache/
+
+.DS_Store
+
+# 学習者がつくるポートフォリオ（作業フォルダの初期値）
+/my-portfolio/

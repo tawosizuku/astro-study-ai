@@ -1,0 +1,811 @@
+[
+  {
+    "id": "base-1",
+    "phase": "base",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "最初のページをつくる",
+    "concept": "最初の一歩は、ページそのものを作ることから。ファイルは `index.astro` です。\n\nじつは `index.astro` は最初から置いてあります（Astroの初期ページが入っています）。今回はその中身を、自分のページの骨組みに書き換えます。ゼロから新規作成しなくて大丈夫です。\n\n`.astro` って聞くと身構えるかもしれませんが、中身はいつものHTMLとほぼ同じ。拡張子が違うだけです。Astroならではの書き方（変数や部品）は、この先で少しずつ足していきます。\n\nHTMLの骨組みは、どのサイトでもほとんど同じ形です。ここは覚えなくて大丈夫。下のコードをコピーして、`index.astro` の中身をまるごと置き換えてください（コードの右上にコピーボタンがあります）。\n\n```\n<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>わたしのポートフォリオ</title>\n  </head>\n  <body>\n\n    <header>\n    </header>\n\n    <main>\n      <h1>タイトル</h1>\n    </main>\n\n    <footer>\n    </footer>\n\n  </body>\n</html>\n```\n\n貼ったら、どこが何なのかだけ目を通しておきましょう。\n\n・`<!DOCTYPE html>` … 「これはHTMLの文書です」という宣言。おまじないだと思ってOKです\n・`<head>` … 画面には出ない設定置き場。`<meta charset=\"UTF-8\" />` は文字化け防止、`<title>` はブラウザのタブに出る名前です\n・`<body>` … 実際に画面に出る中身\n・`<header>`・`<main>`・`<footer>` … `<body>` の中を「上・真ん中・下」の3つに分けた箱。中身はこれから少しずつ埋めていきます\n\n`<title>` の中の文字は、好きな名前に変えて構いません。",
+    "steps": [
+      "`src/pages/index.astro` を開きます（`src` > `pages` の中にあります）",
+      "もとから入っているAstroの初期ページを**すべて消して**、上のコードをそのまま貼り付けます（コピペでOK）",
+      "`<title>` の中だけ、好きな名前に変えてもOKです",
+      "プレビューに「タイトル」と出れば成功です"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": ""
+      },
+      "newFiles": {}
+    },
+    "checkpoints": [
+      "<!DOCTYPE html> が書かれている",
+      "<meta charset=\"UTF-8\"> が <head> にある",
+      "<title> が書かれている",
+      "<body> の中に <header>・<main>・<footer> がある"
+    ],
+    "targetTags": [
+      "html-structure"
+    ],
+    "answerPatterns": [],
+    "answer": "// src/pages/index.astro\n<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>わたしのポートフォリオ</title>\n  </head>\n  <body>\n\n    <header>\n    </header>\n\n    <main>\n      <h1>タイトル</h1>\n    </main>\n\n    <footer>\n    </footer>\n\n  </body>\n</html>"
+  },
+  {
+    "id": "base-2",
+    "phase": "base",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "サイト共通のスタイルを用意する",
+    "concept": "まずはサイト全体の見た目のベースを用意します。\n\nといっても、CSSは覚えなくて大丈夫。下のコードをコピーして、`src/styles/global.css` に貼るだけでOKです（右上にコピーボタンがあります）。色やサイズの数字を暗記する必要はありません。\n\n```\n@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap');\n\n* { margin: 0; padding: 0; box-sizing: border-box; }\n\n:root {\n  --bg: #faf9f7;\n  --surface: #ffffff;\n  --text: #1f1d1b;\n  --text-muted: #6b6560;\n  --accent: #6c5ce7;\n  --accent-dark: #5642d1;\n  --accent-soft: #efebfc;\n  --border: #e7e3de;\n  --font-serif: 'Shippori Mincho', serif;\n  --font-sans: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;\n}\n\nbody {\n  background: var(--bg);\n  color: var(--text);\n  font-family: var(--font-sans);\n  font-size: 16px;\n  line-height: 1.8;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.4; }\na { color: inherit; text-decoration: none; }\na:hover { color: var(--accent); }\nul { list-style: none; }\nimg, svg { display: block; }\n\n/* 何度も使う共通パーツ */\n.inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; }\n.eyebrow { display: inline-block; font-size: 12px; letter-spacing: 0.14em; color: var(--accent); font-weight: 600; margin-bottom: 16px; }\n.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 28px; border-radius: 4px; font-size: 14px; font-weight: 600; letter-spacing: 0.02em; cursor: pointer; border: 1px solid transparent; }\n.btn-primary { background: var(--accent); color: #fff; }\n.btn-primary:hover { background: var(--accent-dark); color: #fff; }\n.link-arrow { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--text); }\n.link-arrow:hover { color: var(--accent); }\n```\n\nただ、2つだけ知っておいてほしいことがあります。\n\n1つめ。色やフォントは `:root` の中に `--accent` のような「変数」でまとめてあります。こうしておくと、あとで色を変えたくなったとき、ここ1か所を直すだけでサイト全体の色が変わります。便利ですよ。\n\n2つめ。じつは、貼っただけではこのCSSはまだどのページにも効きません。`index.astro` の先頭で「このCSSを使うよ」と読み込む一手間がいります。ここがこの回の主役で、Astroらしいところです。\n\nその読み込みで、初めての言葉が2つ出てきます。\n\n**フロントマター** は、`.astro` ファイルの一番上を `---` ではさんだ場所のこと。ページを表示する前の「準備」を書くところで、ここに書いた中身は画面には出ません。\n\n**import** は、`import '../styles/global.css'` と書くと「このCSSをこのページで使う」という意味になります。先頭の `../` は「1つ上のフォルダ」のこと。`src/pages/index.astro` から1つ上がった `src/styles/` を指すので、`styles` フォルダは `pages` の中ではなく、`src` のすぐ下に作ってくださいね。",
+    "steps": [
+      "`src/styles/global.css` を新規作成し、上のCSSを**そのまま貼り付けます**（コピペでOK・中身は書き換えなくてよいです）。※`styles` フォルダは `pages` の中ではなく **`src` の直下**に作ります",
+      "`index.astro` の**一番上**に、次のように `---` を2行とその間の `import` を書き足します（この `---`〜`---` がフロントマター。`import` で global.css を読み込みます）:\n```\n---\nimport '../styles/global.css';\n---\n```\nこの3行を、もとの `<!DOCTYPE html>` より上に置きます"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": "<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>わたしのポートフォリオ</title>\n  </head>\n  <body>\n    <header></header>\n    <main></main>\n    <footer></footer>\n  </body>\n</html>\n"
+      },
+      "newFiles": {
+        "src/styles/global.css": "/* 問題文のCSSをここにそのまま貼り付けてください（コピペでOK） */\n"
+      }
+    },
+    "checkpoints": [
+      "src/styles/global.css が作成されている",
+      ":root に --accent・--bg などの色変数と --font-serif が定義されている",
+      "h1,h2,h3 に var(--font-serif)（明朝体）が設定されている",
+      ".inner・.eyebrow・.btn・.link-arrow が定義されている",
+      "index.astro のフロントマターで global.css が import されている"
+    ],
+    "targetTags": [
+      "css"
+    ],
+    "answerPatterns": [],
+    "answer": "// src/styles/global.css\n@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap');\n\n* { margin: 0; padding: 0; box-sizing: border-box; }\n\n:root {\n  --bg: #faf9f7;\n  --surface: #ffffff;\n  --text: #1f1d1b;\n  --text-muted: #6b6560;\n  --accent: #6c5ce7;\n  --accent-dark: #5642d1;\n  --accent-soft: #efebfc;\n  --border: #e7e3de;\n  --font-serif: 'Shippori Mincho', serif;\n  --font-sans: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;\n}\n\nbody {\n  background: var(--bg);\n  color: var(--text);\n  font-family: var(--font-sans);\n  font-size: 16px;\n  line-height: 1.8;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.4; }\na { color: inherit; text-decoration: none; }\na:hover { color: var(--accent); }\nul { list-style: none; }\nimg, svg { display: block; }\n\n/* 何度も使う共通パーツ */\n.inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; }\n.eyebrow { display: inline-block; font-size: 12px; letter-spacing: 0.14em; color: var(--accent); font-weight: 600; margin-bottom: 16px; }\n.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 28px; border-radius: 4px; font-size: 14px; font-weight: 600; letter-spacing: 0.02em; cursor: pointer; border: 1px solid transparent; }\n.btn-primary { background: var(--accent); color: #fff; }\n.btn-primary:hover { background: var(--accent-dark); color: #fff; }\n.link-arrow { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--text); }\n.link-arrow:hover { color: var(--accent); }\n\n// src/pages/index.astro（先頭にフロントマターを追加して import）\n---\nimport '../styles/global.css';\n---\n<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>わたしのポートフォリオ</title>\n  </head>\n  <body>\n    <header></header>\n    <main></main>\n    <footer></footer>\n  </body>\n</html>"
+  },
+  {
+    "id": "base-3",
+    "phase": "base",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "変数をつくって画面に表示する",
+    "concept": "前回 `import` を書いた、ファイル先頭の `---`〜`---`（フロントマター）。じつはここ、`import` だけじゃなく JavaScript の変数も書けます。\n\nたとえば `const siteName = 'わたしのポートフォリオ';` と置いておくと、HTMLの中で `{siteName}` と書くだけでその文字が埋め込まれます。同じ言葉を何度も出すときや、あとでまとめて変えたいときに便利です。\n\n今回はサイト名を変数にして、タイトルや見出しに埋め込んでみましょう。",
+    "steps": [
+      "フロントマター（`---`〜`---`）の中に `const siteName = 'わたしのポートフォリオ';` を追加します",
+      "`<title>わたしのポートフォリオ</title>` を `<title>{siteName}</title>` に変えます",
+      "`<main>` の中に `<h1>{siteName}</h1>` を追加します"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": "---\nimport '../styles/global.css';\n---\n<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>わたしのポートフォリオ</title>\n  </head>\n  <body>\n    <header></header>\n    <main></main>\n    <footer></footer>\n  </body>\n</html>\n"
+      },
+      "newFiles": {}
+    },
+    "checkpoints": [
+      "フロントマターに const siteName が定義されている",
+      "<title>{siteName}</title> と書かれている",
+      "HTML の中で {siteName} が使われている"
+    ],
+    "targetTags": [
+      "frontmatter",
+      "template-expression"
+    ],
+    "answerPatterns": [
+      "---",
+      "const siteName",
+      "{siteName}"
+    ],
+    "answer": "// src/pages/index.astro（フロントマターに変数を追加）\n---\nimport '../styles/global.css';\nconst siteName = 'わたしのポートフォリオ';\n---\n<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>{siteName}</title>\n  </head>\n  <body>\n    <header></header>\n    <main>\n      <h1>{siteName}</h1>\n    </main>\n    <footer></footer>\n  </body>\n</html>"
+  },
+  {
+    "id": "base-4",
+    "phase": "base",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "共通レイアウトを部品にする",
+    "concept": "ここまで `index.astro` に直接書いてきた骨組み（`<!DOCTYPE html>` から `</html>` まで。`<html>`・`<head>`・`<body>` をふくむ全部）を、別のファイルに**引っ越し**させます。引っ越し先の部品の名前は **BaseLayout**（ベースレイアウト＝どのページにも共通の土台）にします。\n\n引っ越したあとは、こうなります。\n- `BaseLayout.astro`：骨組みを全部持つ。各ページの中身が入る場所に `<slot />` を置く\n- `index.astro`：骨組みは消えて、`<BaseLayout>` で囲んだ中身（header・main・footer）だけが残る\n\nページが増えても、骨組みは BaseLayout の1か所だけ。各ページは中身を書くだけでよくなります。\n\nこの回では、Astroの大事なしくみが2つ出てきます。\n\n1つめは **props**。部品に外から値を渡すしくみです。呼ぶ側が `<BaseLayout title=\"わたしのポートフォリオ\">` と渡すと、部品側は `const { title } = Astro.props;` で受け取って `{title}` と使えます。同じ部品を、渡す値を変えて何度でも使い回せます。\n\n**注意:** `<BaseLayout title=\"…\">` の `title` は、HTML の `<title>` タグとは**別のもの**です。「BaseLayout に渡す値に、title という名前を付けた」だけです。index.astro の `<head>` の `<title>` を `<BaseLayout>` に書き換えるのではありません（`<head>` ごと BaseLayout に引っ越すので、index.astro には `<head>` も `<title>` も残りません）。\n\n2つめは **slot**。部品の中に `<slot />` と書くと、そこが「空き枠」になります。`<BaseLayout>…</BaseLayout>` で囲んだ中身が、まるごとその位置に入ります。propsが短い値を渡すのに対して、slotは中身をまるごと渡せる、というイメージです。\n\n部品を使うときの読み込み方も、ここで初めて出てきます。base-2 の `import '../styles/global.css';` は「CSSを読み込むだけ」なので名前がいりませんでした。部品は、ページの中で `<BaseLayout>` と名前で呼ぶので、**名前を付けて**読み込みます。\n\n```\nimport BaseLayout from '../layouts/BaseLayout.astro';\n```\n\n「`BaseLayout` という名前で、`../layouts/BaseLayout.astro` のファイルを読み込む」という意味です。`from` を忘れると読み込めません。\n\n書き直したあとの `index.astro` は、こんな形になります（骨組みが無くなり、中身だけが `<BaseLayout>` に囲まれます）。\n\n```\n---\nimport BaseLayout from '../layouts/BaseLayout.astro';\n---\n<BaseLayout title=\"わたしのポートフォリオ\">\n  <header></header>\n  <main>…</main>\n  <footer></footer>\n</BaseLayout>\n```\n\n（propsとslotは、上のナビの『用語集』でも例つきで見返せます）",
+    "steps": [
+      "`src/layouts/BaseLayout.astro` というファイルを新しく作ります（`layouts` フォルダーも作ります。部品の名前は **BaseLayout** にします）",
+      "BaseLayout のフロントマターに `import '../styles/global.css';` と `const { title } = Astro.props;` を書きます",
+      "`index.astro` にある骨組みを、`<!DOCTYPE html>` から `</html>` まで**全部**（`<html>`・`<head>`・`<body>` も）BaseLayout に写します。`<title>` の中は `{title}` に変えます",
+      "BaseLayout の `<body>` の中身は消して、`<slot />` だけを置きます（ここに各ページの中身が入ります）",
+      "`src/pages/index.astro` を書き直します。骨組み（`<!DOCTYPE html>`・`<html>`・`<head>`・`<body>`）を消し、フロントマターに `import BaseLayout from '../layouts/BaseLayout.astro';` と書いて（名前を付けて読み込む・`from` を忘れずに）、残った中身（header・main・footer）を `<BaseLayout title=\"わたしのポートフォリオ\">` 〜 `</BaseLayout>` で囲みます。`title=\"…\"` は `<title>` タグではなく、BaseLayout に渡す値の名前です（global.css の import は BaseLayout に移したので、index からは消します）"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": "---\nimport '../styles/global.css';\nconst siteName = 'わたしのポートフォリオ';\n---\n<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>{siteName}</title>\n  </head>\n  <body>\n    <header></header>\n    <main>\n      <h1>{siteName}</h1>\n    </main>\n    <footer></footer>\n  </body>\n</html>\n"
+      },
+      "newFiles": {
+        "src/layouts/BaseLayout.astro": "<!-- ここに BaseLayout を書く -->\n"
+      }
+    },
+    "checkpoints": [
+      "src/layouts/BaseLayout.astro に --- フロントマター --- がある",
+      "BaseLayout の先頭で global.css が import されている",
+      "const { title } = Astro.props; が書かれている",
+      "BaseLayout に <!DOCTYPE html>・<html>・<head>・<body> の骨組みがそろっている",
+      "<title>{title}</title> が書かれている",
+      "<body> の中に <slot /> がある",
+      "src/pages/index.astro で BaseLayout が import され、<html>・<head>・<body> は無くなり、中身が <BaseLayout> で囲まれている",
+      "src/pages/index.astro の <BaseLayout> の開始タグで title を渡している（例: <BaseLayout title=\"…\">。中の文言は自由）"
+    ],
+    "targetTags": [
+      "props",
+      "layout-slot",
+      "component-import"
+    ],
+    "answerPatterns": [
+      "Astro.props",
+      "<slot",
+      "import BaseLayout"
+    ],
+    "answer": "// src/layouts/BaseLayout.astro\n---\nimport '../styles/global.css';\nconst { title } = Astro.props;\n---\n<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>{title}</title>\n  </head>\n  <body>\n    <slot />\n  </body>\n</html>\n\n// src/pages/index.astro（BaseLayout を使うよう書き直す）\n---\nimport BaseLayout from '../layouts/BaseLayout.astro';\n---\n<BaseLayout title=\"わたしのポートフォリオ\">\n\n  <header></header>\n\n  <main>\n  </main>\n\n  <footer></footer>\n\n</BaseLayout>"
+  },
+  {
+    "id": "header-1",
+    "phase": "header",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "ヘッダーをつくる",
+    "concept": "同じHTMLを何度も書くのは大変。そこでAstroでは、まとまりを「部品（コンポーネント）」として別ファイルに切り出せます。今回は Header を `Header.astro` として独立させます。\n\n`.astro` は、先頭の `---`（フロントマター）が無くても大丈夫。なのでまずは普通のHTMLとして中身だけ書きましょう。\n\n作った部品は、使いたい場所で2ステップで呼び出します。まずフロントマターで `import Header from '../components/Header.astro';` と読み込み、次に置きたい場所に `<Header />` と書くだけ。すると、そこに Header.astro の中身がまるごと入ります。\n\n今回は、すべてのページを包む BaseLayout の中（`<slot />` の上）に置きます。ヘッダーはどのページでも同じものを出したいので、ページごとに書くのではなく、共通の枠に1回だけ書きます。こうしておくと、あとでページが増えても自動でヘッダーが付きます。\n\nここで3つ、覚えておいてほしいことがあります。\n\n・部品の名前は**大文字で始めます**（`<Header />`）。小文字の `<header>` はただのHTMLタグで、まったくの別物です。import したときの名前と同じにしてください。\n・中身を挟まない部品は、`<Header />` のように**最後に `/` を付けて閉じます**（これを自己完結タグと呼びます）。\n・base-4 の `<BaseLayout>…</BaseLayout>` のように中身を挟みたいときは、開始タグと終了タグに分けます。Header は中身を挟まないので `<Header />` の形になります。\n\n（「コンポーネント」は上のナビの用語集にもまとめてあります）",
+    "steps": [
+      "`src/components/Header.astro` を新規作成します",
+      "`<header class=\"header\">` の中に `<div class=\"inner header-inner\">` を置きます",
+      "中に `<a href=\"/\" class=\"logo\">Your Name.</a>` と `<nav class=\"header-nav\">` を入れます",
+      "`header-nav` の中に `<a>` でリンクを3つ書きます（Home・About・Works）",
+      "`src/layouts/BaseLayout.astro` のフロントマターで `import Header from '../components/Header.astro';` と読み込み、`<body>` の中の `<slot />` の上に `<Header />` を置きます（名前は大文字始まり・中身が無いので末尾に `/`）",
+      "`src/pages/index.astro` に残っている空の `<header></header>` は、BaseLayout がヘッダーを出すようになったので消します"
+    ],
+    "starter": {
+      "files": {
+        "src/layouts/BaseLayout.astro": "---\nimport '../styles/global.css';\nconst { title } = Astro.props;\n---\n<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>{title}</title>\n  </head>\n  <body>\n    <slot />\n  </body>\n</html>",
+        "src/pages/index.astro": "---\nimport BaseLayout from '../layouts/BaseLayout.astro';\n---\n<BaseLayout title=\"わたしのポートフォリオ\">\n  <header></header>\n  <main></main>\n  <footer></footer>\n</BaseLayout>\n"
+      },
+      "newFiles": {
+        "src/components/Header.astro": "<!-- ここに Header の HTML を書く -->\n"
+      }
+    },
+    "checkpoints": [
+      "src/components/Header.astro に <header class=\"header\"> がある",
+      ".inner.header-inner の中に .logo と <nav class=\"header-nav\"> がある",
+      "header-nav に <a> リンクが3つある",
+      "src/layouts/BaseLayout.astro で Header が import され、<slot /> の上で使われている",
+      "src/pages/index.astro に空の <header></header> が残っていない"
+    ],
+    "targetTags": [
+      "component-import",
+      "html-structure"
+    ],
+    "answerPatterns": [
+      "class=\"header\"",
+      "class=\"logo\"",
+      "header-nav",
+      "import Header"
+    ],
+    "answer": "// src/components/Header.astro\n<header class=\"header\">\n  <div class=\"inner header-inner\">\n    <a href=\"/\" class=\"logo\">Your Name.</a>\n    <nav class=\"header-nav\">\n      <a href=\"/#top\">Home</a>\n      <a href=\"/#about\">About</a>\n      <a href=\"/#works\">Works</a>\n    </nav>\n  </div>\n</header>\n\n// src/layouts/BaseLayout.astro（Header を読み込んで、<slot /> の上に置く）\n---\nimport '../styles/global.css';\nimport Header from '../components/Header.astro';\nconst { title } = Astro.props;\n---\n<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>{title}</title>\n  </head>\n  <body>\n    <Header />\n    <slot />\n  </body>\n</html>\n\n// src/pages/index.astro（空の <header></header> を消す）\n---\nimport BaseLayout from '../layouts/BaseLayout.astro';\n---\n<BaseLayout title=\"わたしのポートフォリオ\">\n  <main></main>\n  <footer></footer>\n</BaseLayout>"
+  },
+  {
+    "id": "header-2",
+    "phase": "header",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "ヘッダーの見た目を整える",
+    "concept": "次は Header に見た目を付けます。ここがAstroの気持ちいいところ。\n\n`.astro` の中に書いた `<style>` は、そのファイルの中だけに効きます（スコープ付き、と言います）。他の部品やページには影響しないので、クラス名がぶつかる心配をせずに、気軽に名前を付けられます。\n\nサイト共通の土台は `global.css`、部品ごとの見た目は各ファイルの `<style>` に。そんなふうに使い分けていきます。\n\n今回のCSSは、書き方に正解がひとつではありません。「スクロールしてもヘッダーが上に残る」「ロゴが左・ナビが右に横並び」の見た目になっていればOKです。上に残すには `position: sticky` でも `position: fixed` でも構いません（`fixed` はページの流れから外れるので、あとで下の中身に重なったら余白を足して調整しましょう）。余白や色、フォントは自由に工夫してみてください。\n\n（「スコープ付き <style>」は上のナビの用語集にもまとめてあります）\n\n**見た目づくりを飛ばしたいとき**\nCSSで配置や見た目を整えるところは、このチュートリアルの主役（Astro）ではありません。飛ばして先に進みたい人は、下の「答えを見る」を開いて「コピー」ボタンでCSSを写し、答えの見出し（`//` で始まる行）に書いてあるファイル・場所に貼り付けてください。ファイルが2つあるときは、ボタンも2つ出ます。コピペでも、そのまま合格になります。",
+    "steps": [
+      "`Header.astro` の最後に `<style>` タグを追加します",
+      "スクロールしてもヘッダーが画面の上に残るようにします（`position: sticky` や `position: fixed` など）",
+      "ロゴを左、ナビを右に、横一列でそろえます",
+      "ナビ（`.header-nav`）にも `display: flex` と `gap` などを指定して、リンクを間隔をあけて横に並べます（`<a>` はもともと横に並びますが、間隔をそろえるために並べ方を指定します）。余白・色・フォントなど、ほかの見た目は自由に整えてOKです"
+    ],
+    "starter": {
+      "files": {
+        "src/components/Header.astro": "<header class=\"header\">\n  <div class=\"inner header-inner\">\n    <a href=\"/\" class=\"logo\">Your Name.</a>\n    <nav class=\"header-nav\">\n      <a href=\"/#top\">Home</a>\n      <a href=\"/#about\">About</a>\n      <a href=\"/#works\">Works</a>\n    </nav>\n  </div>\n</header>"
+      },
+      "newFiles": {}
+    },
+    "checkpoints": [
+      "<style> タグが Header.astro にある",
+      ".header に position: sticky または position: fixed が設定され、スクロールしても上に残る",
+      "ロゴが左、ナビが右に横並びになっている（flex など方法は問わない）",
+      ".header-nav に、リンクを横に並べる・間隔をあける指定がある（flex と gap、margin など方法や数値は問わない）"
+    ],
+    "targetTags": [
+      "css"
+    ],
+    "answerPatterns": [
+      "position:\\s*(sticky|fixed)",
+      "justify-content:\\s*space-between"
+    ],
+    "answer": "// src/components/Header.astro（<style> を追加）\n<style>\n  .header { border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 10; }\n  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; }\n  .logo { font-family: var(--font-serif); font-size: 19px; font-weight: 600; }\n  .header-nav { display: flex; gap: 32px; }\n  .header-nav a { font-size: 14px; letter-spacing: 0.04em; color: var(--text-muted); }\n  .header-nav a:hover { color: var(--accent); }\n</style>"
+  },
+  {
+    "id": "header-3",
+    "phase": "header",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "ナビのリンクをまとめて並べる",
+    "concept": "ナビのリンクを1つずつ手で書いてもいいのですが、数が増えると面倒だし、直すのも大変。そこで「配列」と `map()` の出番です。新しい言葉が多いので、3つに分けて見ていきましょう。\n\n**① フロントマター（`---` と `---` の間）**\n`.astro` ファイルの一番上を `---` で囲むと、そこにJavaScriptを書けます。ここで作った変数は、下のHTMLの中で使えます。\n\n**② 配列とオブジェクトで「リンクの一覧」を作る**\n`[ ]` は「配列」＝ものを順番に並べた入れもの。`{ }` は「オブジェクト」＝名前つきの情報のまとまりです。リンク1本は「表示する文字（label）」と「飛び先（href）」の2つでできているので、1本を `{ label: 'Home', href: '/#top' }` と書き、それを `[ ]` の中に `,` で区切って並べます。\n```\n---\nconst links = [\n  { label: 'Home', href: '/#top' },\n  { label: 'About', href: '/#about' },\n  // …あと1本（Works）も同じ形で\n];\n---\n```\n\n**③ `map()` で1本ずつ `<a>` に変える**\n`links.map((link) => …)` は「配列の中身を1つずつ取り出して、`link` という名前で受け取り、`=>` の右側の形に変える」という意味です。HTMLの中でJavaScriptを使うときは `{ }` で囲むのがAstroのルール。だから `href={link.href}` で飛び先を、`{link.label}` で文字を埋め込みます。\n```\n{links.map((link) => <a href={link.href}>{link.label}</a>)}\n```\nこれが3回くり返されて、手で書いた3つの `<a>` と同じものができあがります。データ（中身）と見た目（HTML）を分けられるので、リンクを足したいときは配列に1行足すだけでOKです。\n\nうまく表示されないときは、`,` の付け忘れや、`{ }`・`( )` の閉じ忘れがないか見直してみてください。（`map()` のくわしい話は用語集にもあります）",
+    "steps": [
+      "`Header.astro` の一番上に `---` を2行書き、フロントマターの場所を作ります",
+      "その間に `const links = [ ... ];` を書き、`{ label: '表示する文字', href: '飛び先' }` を3本分（Home・About・Works）`,` で区切って並べます。飛び先は今の `<a>` の `href` をそのまま使います",
+      "`header-nav` の中の3つの `<a>` を消し、代わりに `{links.map((link) => <a href={link.href}>{link.label}</a>)}` の1行を書きます",
+      "プレビューで、前と同じ3つのリンクが並んでいれば完成です"
+    ],
+    "starter": {
+      "files": {
+        "src/components/Header.astro": "<header class=\"header\">\n  <div class=\"inner header-inner\">\n    <a href=\"/\" class=\"logo\">Your Name.</a>\n    <nav class=\"header-nav\">\n      <a href=\"/#top\">Home</a>\n      <a href=\"/#about\">About</a>\n      <a href=\"/#works\">Works</a>\n    </nav>\n  </div>\n</header>\n\n<style>\n  .header { border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 10; }\n  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; }\n  .logo { font-family: var(--font-serif); font-size: 19px; font-weight: 600; }\n  .header-nav { display: flex; gap: 32px; }\n  .header-nav a { font-size: 14px; letter-spacing: 0.04em; color: var(--text-muted); }\n  .header-nav a:hover { color: var(--accent); }\n</style>"
+      },
+      "newFiles": {}
+    },
+    "checkpoints": [
+      "フロントマター（---）が Header.astro にある",
+      "links 配列が定義されている",
+      "{links.map(...)} で header-nav の <a> が生成されている",
+      "href と label が {} で埋め込まれている"
+    ],
+    "targetTags": [
+      "frontmatter",
+      "template-expression",
+      "js-basics"
+    ],
+    "answerPatterns": [
+      "const links",
+      "links.map",
+      "link.href"
+    ],
+    "answer": "// src/components/Header.astro（フロントマター追加・map() に変更）\n---\nconst links = [\n  { label: 'Home', href: '/#top' },\n  { label: 'About', href: '/#about' },\n  { label: 'Works', href: '/#works' },\n];\n---\n<header class=\"header\">\n  <div class=\"inner header-inner\">\n    <a href=\"/\" class=\"logo\">Your Name.</a>\n    <nav class=\"header-nav\">\n      {links.map((link) => <a href={link.href}>{link.label}</a>)}\n    </nav>\n  </div>\n</header>\n\n<style>\n  .header { border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 10; }\n  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; }\n  .logo { font-family: var(--font-serif); font-size: 19px; font-weight: 600; }\n  .header-nav { display: flex; gap: 32px; }\n  .header-nav a { font-size: 14px; letter-spacing: 0.04em; color: var(--text-muted); }\n  .header-nav a:hover { color: var(--accent); }\n</style>"
+  },
+  {
+    "id": "hero-1",
+    "phase": "hero",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "トップの見せ場（Hero）をつくる",
+    "concept": "いよいよ、ページのいちばん上にくる大きな見せ場「Hero」を作ります。\n\nまずはHTMLから。`.inner` で左右の余白をそろえ、その中の `.hero-inner` で読みやすい幅に絞ります。あとはラベル・見出し・説明文・ボタン・スキルタグを並べていきましょう。見た目（CSS）は次の回で付けるので、ここでは中身の組み立てに集中してOKです。",
+    "steps": [
+      "`<main>` の中に `<section class=\"hero\" id=\"top\">` を追加し、中に `<div class=\"inner hero-inner\">` を置きます",
+      "`<span class=\"eyebrow\">PORTFOLIO</span>`・`<h1>`（キャッチコピー）・`<p class=\"lead\">`（説明文）を書きます",
+      "`<div class=\"hero-cta\">` に、`class=\"btn btn-primary\"` のリンクを2つ並べます",
+      "`<div class=\"stack-row\">` の中に、自分のできることを `<span class=\"stack-tag\">` で1つずつ並べます（数は自由。例: HTML・CSS・JavaScript・Astro・Git）"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": "---\nimport BaseLayout from '../layouts/BaseLayout.astro';\n---\n<BaseLayout title=\"わたしのポートフォリオ\">\n  <main>\n    <!-- ここに Hero を追加 -->\n  </main>\n  <footer></footer>\n</BaseLayout>\n"
+      },
+      "newFiles": {}
+    },
+    "checkpoints": [
+      "<section class=\"hero\"> が <main> の中にある",
+      ".inner.hero-inner の中に .eyebrow・<h1>・.lead がある",
+      ".hero-cta に .btn-primary のリンクが2つある",
+      ".stack-row の中に .stack-tag が複数ある"
+    ],
+    "targetTags": [
+      "html-structure"
+    ],
+    "answerPatterns": [
+      "class=\"hero\"",
+      "hero-inner",
+      "hero-cta",
+      "stack-tag"
+    ],
+    "answer": "// src/pages/index.astro（Hero セクションを追加）\n<main>\n  <section class=\"hero\" id=\"top\">\n    <div class=\"inner hero-inner\">\n      <span class=\"eyebrow\">PORTFOLIO</span>\n      <h1>つくりながら、学ぶ。</h1>\n      <p class=\"lead\">Astroでウェブサイトをひとつずつ組み立てながら、考えたことや作ったものを記録していくポートフォリオです。</p>\n      <div class=\"hero-cta\">\n        <a class=\"btn btn-primary\" href=\"/#works\">Worksを見る</a>\n        <a class=\"btn btn-primary\" href=\"/#about\">About</a>\n      </div>\n      <div class=\"stack-row\">\n        <span class=\"stack-tag\">HTML</span>\n        <span class=\"stack-tag\">CSS</span>\n        <span class=\"stack-tag\">JavaScript</span>\n        <span class=\"stack-tag\">Astro</span>\n        <span class=\"stack-tag\">Git</span>\n      </div>\n    </div>\n  </section>\n</main>"
+  },
+  {
+    "id": "hero-2",
+    "phase": "hero",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "Heroの見た目を整える",
+    "concept": "さっき組み立てた Hero に、見た目を付けていきます。\n\n`.btn`・`.link-arrow`・`.inner` は `global.css`（最初に貼ったデザインシステム）に用意済みなので、ここでは Hero 専用の `.hero`・`.hero-inner`・`.stack-tag` などを、このファイルのスコープ付き `<style>` に書きます。共通の部品は使い回して、固有の見た目だけここで足す、という感覚です。\n\nCSSは、書き方に正解がひとつではありません。手順に出てくるプロパティや数値は一例なので、同じような見た目になっていれば、別の書き方や数値でもOKです。余白・色・大きさは自由に工夫してみてください。\n\n一つだけ先に触れておきます。`.hero-inner` に直接 `font-size` を指定すると、中の文章がぜんぶ一緒に大きくなってしまいます。見出しだけ大きくしたいなら `h1` に `font-size` を指定しましょう（`.stack-tag { color: ... }` のように、変えたい部分にだけ直接スタイルを当てる、という考え方です）。これは「大きな塊のままにせず、部分ごとに見た目や役割を持たせる」という、次の `hero-3` で習う**コンポーネント化**の考え方にもつながっています。コンポーネント化のくわしい話は次のセクションで教えるので、ここでは『当てたい場所にだけスタイルを当てる』感覚だけ覚えておけば十分です。\n\n**見た目づくりを飛ばしたいとき**\nCSSで配置や見た目を整えるところは、このチュートリアルの主役（Astro）ではありません。飛ばして先に進みたい人は、下の「答えを見る」を開いて「コピー」ボタンでCSSを写し、答えの見出し（`//` で始まる行）に書いてあるファイル・場所に貼り付けてください。ファイルが2つあるときは、ボタンも2つ出ます。コピペでも、そのまま合格になります。",
+    "steps": [
+      "`index.astro` の最後に `<style>` タグを追加します",
+      "Hero の中身を中央寄せにして、上下にたっぷり余白をとります（例: `text-align: center`・`padding`）",
+      "文章が横に広がりすぎないよう `.hero-inner` の幅をしぼって中央に置き、見出し `h1` を大きくします（例: `max-width`・`margin: 0 auto`・`font-size`）",
+      "2つのボタン（`.hero-cta`）を横に並べて中央にそろえます（例: `display: flex`・`gap`・`justify-content`）",
+      "スキルタグ（`.stack-row`）も横に並べ、`.stack-tag` を枠線つきの丸いタグにします（例: `border`・`border-radius`）"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": ""
+      },
+      "newFiles": {}
+    },
+    "checkpoints": [
+      "<style> タグが index.astro にある",
+      "Hero の中身が中央寄せで、上下に余白がある（数値は問わない）",
+      ".hero-inner の幅がしぼられて中央に置かれている（方法は問わない）",
+      "ボタンとスキルタグがそれぞれ横に並んでいる（flex など方法は問わない）"
+    ],
+    "targetTags": [
+      "css"
+    ],
+    "answerPatterns": [
+      "text-align:\\s*center",
+      "max-width:\\s*\\d+",
+      "border-radius:\\s*\\d+"
+    ],
+    "answer": "// src/pages/index.astro（Hero のスタイルを <style> に追加）\n<style>\n  .hero { padding: 160px 0 140px; text-align: center; }\n  .hero-inner { max-width: 720px; margin: 0 auto; }\n  .hero h1 { font-size: 48px; margin-bottom: 28px; }\n  .lead { color: var(--text-muted); font-size: 16px; line-height: 1.9; margin-bottom: 48px; }\n  .hero-cta { display: flex; gap: 24px; justify-content: center; align-items: center; margin-bottom: 64px; flex-wrap: wrap; }\n  .stack-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }\n  .stack-tag { font-size: 12px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; }\n\n  @media (max-width: 720px) {\n    .hero { padding: 112px 0 88px; }\n    .hero h1 { font-size: 34px; }\n  }\n</style>"
+  },
+  {
+    "id": "hero-3",
+    "phase": "hero",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "Heroを部品にする",
+    "concept": "Heroは今のところこのページに1回しか出てきませんが、ここで部品にしておくのには2つの理由があります。1つは `index.astro` から中身を切り出して整理できること（Header.astro のときと同じ）。もう1つは、次の works-3 で「カードを3枚、使い回す」ために部品化と props が必須になることです。その本番の前に、Hero 1つだけを使って「部品に値を渡す」練習をしておきましょう。そのために Hero を `Hero.astro` という部品に切り出し、**props** で外から見出し・説明文を受け取れるようにします。props は base-4 の BaseLayout で `title` を渡したときと同じしくみです。ここで、流れをあらためて整理しておきましょう。\n\n**① 部品（コンポーネント）にするとは**\n`src/components/` に `.astro` ファイルを作り、そこに Hero のHTMLを移すことです。`index.astro` からは `import` して `<Hero />` と1行で呼べるようになります。Header.astro を作ったときと同じ手順です。\n\n**② 呼ぶ側：属性の形で値を渡す**\nHTMLの属性（`href=\"...\"` など）と同じ書き方で、好きな名前をつけて値を渡せます。これが props です。\n```\n<Hero name=\"つくりながら、学ぶ。\" tagline=\"説明文がここに入ります。\" />\n```\n`name` や `tagline` は自分で決めた名前で、HTMLにもともとある属性ではありません。\n\n**③ 部品側：`Astro.props` で受け取って使う**\n渡された値は、部品のフロントマターで `Astro.props` から取り出します。\n```\n---\nconst { name, tagline } = Astro.props;\n---\n<h1>{name}</h1>\n```\n`const { name, tagline } = Astro.props;` は「届いた値の中から `name` と `tagline` を取り出して、同じ名前の変数にする」という書き方です。取り出した変数は、base-3 で覚えた `{ }` でHTMLに埋め込みます。\n\n**よくあるつまずき**\n- 呼ぶ側の名前と、受け取る側の名前がずれている（`tagline` と `tagLine` など。大文字小文字も区別されます）\n- `index.astro` で `import Hero from '../components/Hero.astro';` を忘れている\n- Hero専用の `<style>` を index.astro に残したままにしている。スコープ付きなので、Hero.astro の中には効きません。Hero.astro に移しましょう\n\n（props のくわしい話は用語集にもあります）",
+    "steps": [
+      "`src/components/Hero.astro` を新規作成します",
+      "フロントマターに `const { name, tagline } = Astro.props;` を書きます",
+      "Hero の HTML を移し、`<h1>` を `{name}`・`.lead` の中身を `{tagline}` に変えます",
+      "Hero 専用の `<style>`（`.hero*`・`.stack-tag` など）を Hero.astro に移します（index.astro 側は削除。`.btn`・`.link-arrow` は共通なので global.css のまま）",
+      "`index.astro` で Hero を import して `<Hero name=\"...\" tagline=\"...\" />` で呼び出します"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": ""
+      },
+      "newFiles": {
+        "src/components/Hero.astro": "<!-- ここに Hero コンポーネントを書く -->\n"
+      }
+    },
+    "checkpoints": [
+      "src/components/Hero.astro に Astro.props からの分割代入がある",
+      "{name} と {tagline} が使われている",
+      "src/pages/index.astro で Hero が import・使用されている",
+      "<Hero name=\"...\" tagline=\"...\" /> で呼び出されている"
+    ],
+    "targetTags": [
+      "props",
+      "component-import"
+    ],
+    "answerPatterns": [
+      "Astro.props",
+      "{name}",
+      "{tagline}",
+      "import Hero"
+    ],
+    "answer": "// src/components/Hero.astro\n---\nconst { name, tagline } = Astro.props;\n---\n<section class=\"hero\" id=\"top\">\n  <div class=\"inner hero-inner\">\n    <span class=\"eyebrow\">PORTFOLIO</span>\n    <h1>{name}</h1>\n    <p class=\"lead\">{tagline}</p>\n    <div class=\"hero-cta\">\n      <a class=\"btn btn-primary\" href=\"/#works\">Worksを見る</a>\n      <a class=\"btn btn-primary\" href=\"/#about\">About</a>\n    </div>\n    <div class=\"stack-row\">\n      <span class=\"stack-tag\">HTML</span>\n      <span class=\"stack-tag\">CSS</span>\n      <span class=\"stack-tag\">JavaScript</span>\n      <span class=\"stack-tag\">Astro</span>\n      <span class=\"stack-tag\">Git</span>\n    </div>\n  </div>\n</section>\n\n<style>\n  .hero { padding: 160px 0 140px; text-align: center; }\n  .hero-inner { max-width: 720px; margin: 0 auto; }\n  .hero h1 { font-size: 48px; margin-bottom: 28px; }\n  .lead { color: var(--text-muted); font-size: 16px; line-height: 1.9; margin-bottom: 48px; }\n  .hero-cta { display: flex; gap: 24px; justify-content: center; align-items: center; margin-bottom: 64px; flex-wrap: wrap; }\n  .stack-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }\n  .stack-tag { font-size: 12px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; }\n  @media (max-width: 720px) { .hero { padding: 112px 0 88px; } .hero h1 { font-size: 34px; } }\n</style>\n\n// src/pages/index.astro\n---\nimport BaseLayout from '../layouts/BaseLayout.astro';\nimport Hero from '../components/Hero.astro';\n---\n<BaseLayout title=\"わたしのポートフォリオ\">\n  <main>\n    <Hero name=\"つくりながら、学ぶ。\" tagline=\"Astroでウェブサイトをひとつずつ組み立てながら、考えたことや作ったものを記録していくポートフォリオです。\" />\n  </main>\n  <footer></footer>\n</BaseLayout>"
+  },
+  {
+    "id": "button-1",
+    "phase": "button",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "ボタンを部品にする",
+    "concept": "Heroの `btn-primary` のボタン、実はこの先の作品一覧や他のセクションでも同じ形のボタンを何度も使います。そのたびに `<a class=\"btn btn-primary\" href=\"...\">...</a>` を書くのは大変なので、ここで `Btn` という部品にしておきましょう。\n\n作り方は Hero.astro（hero-3）のときと同じ流れです。`src/components/Btn.astro` を作り、`Astro.props` で受け取った値をHTMLに埋め込みます。\n\n今回は `title`（ボタンの文字）と `href`（リンク先）の2つを受け取ります。\n```\n---\nconst { title, href } = Astro.props;\n---\n<a class=\"btn btn-primary\" href={href}>{title}</a>\n```\n呼ぶ側では、`<Hero name=\"...\" tagline=\"...\" />` と同じ書き方で props を渡します。\n```\n<Btn title=\"Worksを見る\" href=\"/#works\" />\n```\n\n**今回はHeroの中の2つのボタン（Works・About）を、どちらもBtnに置き換えます**。見た目はどちらも同じ `btn btn-primary` なので、同じ部品を呼び出し側だけ変えて2回使う、という練習にちょうどいい形です。\n```\n<Btn title=\"Worksを見る\" href=\"/#works\" />\n<Btn title=\"About\" href=\"/#about\" />\n```\n\n**よくあるつまずき**\n- `Btn` は中身を挟まない部品なので、`<Btn title=\"...\" href=\"...\" />` のように**自己完結タグ**（末尾に `/`）で書く（header-1で出てきた書き方と同じ）\n- 呼ぶ側の `title`・`href` と、受け取る側の `Astro.props` の名前がずれている\n- `Hero.astro` で `import Btn from './Btn.astro';` を忘れている（`Btn.astro` は同じ `components` フォルダの中にあるので、パスは `../components/` ではなく `./` になる）",
+    "steps": [
+      "`src/components/Btn.astro` を新規作成します",
+      "フロントマターに `const { title, href } = Astro.props;` を書きます",
+      "`<a class=\"btn btn-primary\" href={href}>{title}</a>` を書きます",
+      "`Hero.astro` で `Btn` を import し、2つの `<a class=\"btn btn-primary\" ...>` をそれぞれ `<Btn title=\"Worksを見る\" href=\"/#works\" />` と `<Btn title=\"About\" href=\"/#about\" />` に差し替えます"
+    ],
+    "starter": {
+      "files": {
+        "src/components/Hero.astro": "---\nconst { name, tagline } = Astro.props;\n---\n<section class=\"hero\" id=\"top\">\n  <div class=\"inner hero-inner\">\n    <span class=\"eyebrow\">PORTFOLIO</span>\n    <h1>{name}</h1>\n    <p class=\"lead\">{tagline}</p>\n    <div class=\"hero-cta\">\n      <a class=\"btn btn-primary\" href=\"/#works\">Worksを見る</a>\n      <a class=\"btn btn-primary\" href=\"/#about\">About</a>\n    </div>\n    <div class=\"stack-row\">\n      <span class=\"stack-tag\">HTML</span>\n      <span class=\"stack-tag\">CSS</span>\n      <span class=\"stack-tag\">JavaScript</span>\n      <span class=\"stack-tag\">Astro</span>\n      <span class=\"stack-tag\">Git</span>\n    </div>\n  </div>\n</section>\n\n<style>\n  .hero { padding: 160px 0 140px; text-align: center; }\n  .hero-inner { max-width: 720px; margin: 0 auto; }\n  .hero h1 { font-size: 48px; margin-bottom: 28px; }\n  .lead { color: var(--text-muted); font-size: 16px; line-height: 1.9; margin-bottom: 48px; }\n  .hero-cta { display: flex; gap: 24px; justify-content: center; align-items: center; margin-bottom: 64px; flex-wrap: wrap; }\n  .stack-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }\n  .stack-tag { font-size: 12px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; }\n  @media (max-width: 720px) { .hero { padding: 112px 0 88px; } .hero h1 { font-size: 34px; } }\n</style>"
+      },
+      "newFiles": {
+        "src/components/Btn.astro": "<!-- ここに Btn コンポーネントを書く -->\n"
+      }
+    },
+    "checkpoints": [
+      "src/components/Btn.astro に Astro.props からの分割代入がある",
+      "Btn.astro の <a> に class=\"btn btn-primary\"・href={href}・{title} がある",
+      "src/components/Hero.astro で Btn が import・使用されている",
+      "Works・Aboutどちらも <Btn title=\"...\" href=\"...\" /> で呼び出されている（Btnが2回使われている）"
+    ],
+    "targetTags": [
+      "props",
+      "component-import"
+    ],
+    "answerPatterns": [
+      "Astro.props",
+      "{title}",
+      "{href}",
+      "import Btn"
+    ],
+    "answer": "// src/components/Btn.astro\n---\nconst { title, href } = Astro.props;\n---\n<a class=\"btn btn-primary\" href={href}>{title}</a>\n\n// src/components/Hero.astro（import と呼び出しを差し替え）\n---\nimport Btn from './Btn.astro';\nconst { name, tagline } = Astro.props;\n---\n<section class=\"hero\" id=\"top\">\n  <div class=\"inner hero-inner\">\n    <span class=\"eyebrow\">PORTFOLIO</span>\n    <h1>{name}</h1>\n    <p class=\"lead\">{tagline}</p>\n    <div class=\"hero-cta\">\n      <Btn title=\"Worksを見る\" href=\"/#works\" />\n      <Btn title=\"About\" href=\"/#about\" />\n    </div>\n    <div class=\"stack-row\">\n      <span class=\"stack-tag\">HTML</span>\n      <span class=\"stack-tag\">CSS</span>\n      <span class=\"stack-tag\">JavaScript</span>\n      <span class=\"stack-tag\">Astro</span>\n      <span class=\"stack-tag\">Git</span>\n    </div>\n  </div>\n</section>\n\n<style>\n  .hero { padding: 160px 0 140px; text-align: center; }\n  .hero-inner { max-width: 720px; margin: 0 auto; }\n  .hero h1 { font-size: 48px; margin-bottom: 28px; }\n  .lead { color: var(--text-muted); font-size: 16px; line-height: 1.9; margin-bottom: 48px; }\n  .hero-cta { display: flex; gap: 24px; justify-content: center; align-items: center; margin-bottom: 64px; flex-wrap: wrap; }\n  .stack-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }\n  .stack-tag { font-size: 12px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; }\n  @media (max-width: 720px) { .hero { padding: 112px 0 88px; } .hero h1 { font-size: 34px; } }\n</style>"
+  },
+  {
+    "id": "works-1",
+    "phase": "works",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "作品カードをつくる",
+    "concept": "次は作品を並べる「Works」セクション。\n\n`.section-head` に見出しを置き、`.works-grid` の中にカードを並べます。カード1枚は、サムネ・タイトル・説明・タグ・リンクで構成します。まずは3枚、手で書いてみましょう。\n\nサムネの画像は、ひとまずこのプレースホルダーをそのままコピペしてOKです。\n```\n<img src=\"https://placehold.co/400x300\" alt=\"プロジェクト名 01のサムネイル\" />\n```",
+    "steps": [
+      "Hero の下に `<section class=\"section\" id=\"works\">` を追加し、中に `<div class=\"inner\">` を置きます",
+      "`<div class=\"section-head\">` に `<div>`（中に `<span class=\"eyebrow\">WORKS</span>`＋`<h2>つくったもの</h2>`）と `<a class=\"link-arrow\">` を書きます（あとでflexにしたとき左右に分かれるよう、見出し側は1つの `<div>` でまとめておきます）",
+      "`<div class=\"works-grid\">` の中に `<div class=\"work-card\">` を3つ書きます",
+      "各カードに `.work-thumb`（`<img src=\"https://placehold.co/400x300\">` をコピペ）と `.work-body`（h3・p・`.work-tags`・link-arrow）を入れます"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": "---\nimport BaseLayout from '../layouts/BaseLayout.astro';\nimport Hero from '../components/Hero.astro';\n---\n<BaseLayout title=\"わたしのポートフォリオ\">\n  <main>\n    <Hero name=\"あなたの名前\" tagline=\"つくることを、たのしむ人。\" />\n    <!-- ここに Works セクションを追加 -->\n  </main>\n  <footer></footer>\n</BaseLayout>\n"
+      },
+      "newFiles": {}
+    },
+    "checkpoints": [
+      "<section ... id=\"works\"> と .section-head がある。section-head の直下は、見出し用の <div>（.eyebrow・<h2> を含む）と <a class=\"link-arrow\"> の2つだけ（.eyebrow・<h2> が <div> で囲まずsection-headに直接置かれていない）",
+      ".works-grid の中に .work-card が3つある",
+      "各カードに .work-thumb と .work-body がある",
+      ".work-body に h3・p・.work-tags がある"
+    ],
+    "targetTags": [
+      "html-structure"
+    ],
+    "answerPatterns": [
+      "id=\"works\"",
+      "work-card",
+      "work-thumb",
+      "work-tags"
+    ],
+    "answer": "// src/pages/index.astro（Works セクションを追加）\n<section class=\"section\" id=\"works\">\n  <div class=\"inner\">\n    <div class=\"section-head\">\n      <div>\n        <span class=\"eyebrow\">WORKS</span>\n        <h2>つくったもの</h2>\n      </div>\n      <a class=\"link-arrow\" href=\"/#works\">すべて見る →</a>\n    </div>\n    <div class=\"works-grid\">\n      <div class=\"work-card\">\n        <div class=\"work-thumb\"><img src=\"https://placehold.co/400x300\" alt=\"プロジェクト名 01のサムネイル\" /></div>\n        <div class=\"work-body\">\n          <h3>プロジェクト名 01</h3>\n          <p>作品の簡単な説明がここに入ります。</p>\n          <div class=\"work-tags\"><span>HTML</span><span>CSS</span></div>\n          <a class=\"link-arrow\" href=\"#\">詳しく見る →</a>\n        </div>\n      </div>\n      <div class=\"work-card\">\n        <div class=\"work-thumb\"><img src=\"https://placehold.co/400x300\" alt=\"プロジェクト名 02のサムネイル\" /></div>\n        <div class=\"work-body\">\n          <h3>プロジェクト名 02</h3>\n          <p>作品の簡単な説明がここに入ります。</p>\n          <div class=\"work-tags\"><span>JavaScript</span></div>\n          <a class=\"link-arrow\" href=\"#\">詳しく見る →</a>\n        </div>\n      </div>\n      <div class=\"work-card\">\n        <div class=\"work-thumb\"><img src=\"https://placehold.co/400x300\" alt=\"プロジェクト名 03のサムネイル\" /></div>\n        <div class=\"work-body\">\n          <h3>プロジェクト名 03</h3>\n          <p>作品の簡単な説明がここに入ります。</p>\n          <div class=\"work-tags\"><span>HTML</span><span>CSS</span></div>\n          <a class=\"link-arrow\" href=\"#\">詳しく見る →</a>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>"
+  },
+  {
+    "id": "works-2",
+    "phase": "works",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "作品一覧の見た目を整える",
+    "concept": "並べたカードを、きれいな格子状（グリッド）に整えます。\n\nおすすめは CSS Grid。たとえば `grid-template-columns: repeat(3, minmax(0, 1fr))` と書くと、均等な3列になります。サムネは `aspect-ratio` で縦横比を固定しておくと、中身が変わっても形が崩れません。\n\nCSSは、書き方に正解がひとつではありません。手順に出てくるプロパティや数値は一例なので、同じような見た目になっていれば、別の書き方や数値でもOKです。余白・色・大きさは自由に工夫してみてください。\n\n**どこに書くか：global.css と <style> の使い分け**\n`.section`（セクションの上下の余白）・`.section-head`（見出しの並び）・`.works-grid`（カードの並べ方）は、このあと作る作品一覧ページでも使います。`<style>` はそのファイルの中だけに効くので、ここに書くと別のページでは効きません。どのページでも使う形は `global.css` に、このページのカードだけの見た目は `<style>` に、と分けておきます。\n\n**見た目づくりを飛ばしたいとき**\nCSSで配置や見た目を整えるところは、このチュートリアルの主役（Astro）ではありません。飛ばして先に進みたい人は、下の「答えを見る」を開いて「コピー」ボタンでCSSを写し、答えの見出し（`//` で始まる行）に書いてあるファイル・場所に貼り付けてください。ファイルが2つあるときは、ボタンも2つ出ます。コピペでも、そのまま合格になります。",
+    "steps": [
+      "どのページでも使うセクションの形（`.section`・`.section-head`・`.works-grid`）は、`src/styles/global.css` の最後に書き足します。作品カードの見た目（`.work-card` など）は、`index.astro` の `<style>` に書きます",
+      "`.works-grid` でカードを横に3列（目安）に並べ、カードどうしにすきまをあけます（例: `display: grid`・`grid-template-columns`・`gap`。flex でもOK）",
+      "`.work-card` を枠線つきのカードにし、角を少し丸めます（例: `border`・`border-radius`・`overflow: hidden`）",
+      "`.work-thumb` の縦横比をそろえ、中の画像がきれいに収まるようにします（例: `object-fit: cover`）。`.work-body` に内側の余白をとります。`.work-tags span` は丸タグにします"
+    ],
+    "starter": {
+      "files": {
+        "src/styles/global.css": "",
+        "src/pages/index.astro": ""
+      },
+      "newFiles": {}
+    },
+    "checkpoints": [
+      "カードが横に複数列で並んでいる（grid でも flex でもよい・列数や数値は問わない）",
+      "カードに枠線か背景があり、カードとして区切られて見える",
+      ".work-thumb の大きさ（縦横比や高さ）がそろっている",
+      "カードの中身に内側の余白がある",
+      ".section・.section-head・.works-grid は global.css に書かれている（あとで作る作品一覧ページでも使うため）"
+    ],
+    "targetTags": [
+      "css"
+    ],
+    "answerPatterns": [
+      "grid-template-columns",
+      "aspect-ratio"
+    ],
+    "answer": "// src/styles/global.css の最後に追加（どのページでも使う、セクションと並べ方の形）\n.section { padding: 140px 0; }\n.section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; gap: 24px; flex-wrap: wrap; }\n.section-head h2 { font-size: 32px; }\n.works-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }\n\n@media (max-width: 720px) {\n  .section { padding: 96px 0; }\n  .works-grid { grid-template-columns: 1fr; }\n}\n\n// src/pages/index.astro の <style> に追加（作品カードの見た目）\n.work-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }\n.work-thumb { aspect-ratio: 4 / 3; background: var(--accent-soft); overflow: hidden; }\n.work-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }\n.work-body { padding: 28px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }\n.work-body h3 { font-size: 18px; }\n.work-body p { color: var(--text-muted); font-size: 14px; line-height: 1.7; }\n.work-tags { display: flex; gap: 8px; flex-wrap: wrap; }\n.work-tags span { font-size: 11px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; }"
+  },
+  {
+    "id": "works-3",
+    "phase": "works",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "作品カードを部品にしてまとめる",
+    "concept": "さっき手で書いた3枚のカード、よく見ると形は同じで中身だけ違いますよね。こういうときこそ、これまでに覚えた「部品＋props」（hero-3）と「配列＋`map()`」（header-3）の合わせ技です。一覧を作るときの、Astroの定番パターンです。\n\n**① カード1枚分を部品にする（Card.astro）**\nタイトル・説明・タグ・リンク先を props で受け取る部品を作ります。タグは「文字のリスト（配列）」なので、部品の中でも `map()` で `<span>` に変えます。\n```\n---\nconst { title, description, tags, href } = Astro.props;\n---\n<h3>{title}</h3>\n<div class=\"work-tags\">\n  {tags.map((t) => <span>{t}</span>)}\n</div>\n```\n\n**② 作品のデータを配列にする（index.astro のフロントマター）**\nカード1枚分を `{ }`（オブジェクト）にまとめ、`[ ]` で並べます。**①で決めた Card の props の名前（`title`・`description`・`tags`・`href`）と、配列のキー名を一字一句そろえておくのがポイントです**。ここがずれると、値が届かずエラーになります。\n```\nconst works = [\n  { title: 'プロジェクト名 01', description: '説明', tags: ['HTML', 'CSS'], href: '#' },\n  // …あと2件も同じ形で\n];\n```\n\n**③ `map()` で1件ずつ Card にする**\nまずは、hero-3 と同じ要領で、props を1つずつ渡す書き方からで大丈夫です。\n```\n{works.map((w) => <Card title={w.title} description={w.description} tags={w.tags} href={w.href} />)}\n```\nこれでもう完成です。\n\nAstroにはもう一つ、短く書ける方法もあります（知っておくと便利ですが、無理に使わなくてOKです）。`{...w}` は「スプレッド構文」という書き方で、「`w` の中身を全部、同じ名前の props としてまとめて渡す」という意味です。\n```\n{works.map((w) => <Card {...w} />)}\n```\n上の1つずつ渡す書き方と、結果はまったく同じです。\n\n**よくあるつまずき**\n- **配列の項目名（`title` など）と、Card の `Astro.props` で取り出す名前がずれている**。Card.astro 側と works 配列側、2つのファイルを見比べて、同じ4つの名前（`title`・`description`・`tags`・`href`）になっているか確認しましょう\n- `tags` を `['HTML', 'CSS']` のような配列にしていない（文字だけだと `tags.map` でエラーになります）\n- カードのCSSを index.astro に残している。Card.astro の中には効かないので、Card.astro に移しましょう\n\n（map も props も用語集にあります）",
+    "steps": [
+      "`src/components/Card.astro` を新規作成し、`const { title, description, tags, href } = Astro.props;` を書きます",
+      "`Card.astro` でカード1枚分の HTML と `<style>` を書きます（`tags.map((t) => <span>{t}</span>)` でタグを展開）",
+      "`index.astro` のフロントマターに `works` 配列を定義します。項目のキー名は Card.astro の props 名（`title`・`description`・`tags`・`href`）と一字一句そろえます",
+      "`Card` を import し、3枚のカードを `{works.map((w) => <Card title={w.title} description={w.description} tags={w.tags} href={w.href} />)}` に置き換えます（慣れていればスプレッド構文 `{works.map((w) => <Card {...w} />)}` でもOKです）",
+      "`index.astro` の `<style>` から `.work-card`〜`.work-tags span` を削除します（Card.astro に移したため）。`<style>` の中が空になったら、`<style>` ごと消してかまいません"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": ""
+      },
+      "newFiles": {
+        "src/components/Card.astro": "<!-- ここに Card コンポーネントを書く -->\n"
+      }
+    },
+    "checkpoints": [
+      "Card.astro に Astro.props からの分割代入がある",
+      "{title}・{description} が使われている",
+      "tags.map() でタグが展開されている",
+      "index.astro に works 配列が定義されている（キー名が Card の props 名とそろっている）",
+      "works.map() で Card が1件ずつ描画されている（props を1つずつ渡す書き方・{...w} のスプレッド構文のどちらでもよい）"
+    ],
+    "targetTags": [
+      "props",
+      "template-expression",
+      "component-import"
+    ],
+    "answerPatterns": [
+      "Astro.props",
+      "tags.map",
+      "works.map",
+      "import Card"
+    ],
+    "answer": "// src/components/Card.astro\n---\nconst { title, description, tags, href } = Astro.props;\n---\n<div class=\"work-card\">\n  <div class=\"work-thumb\"><img src=\"https://placehold.co/400x300\" alt={title} /></div>\n  <div class=\"work-body\">\n    <h3>{title}</h3>\n    <p>{description}</p>\n    <div class=\"work-tags\">\n      {tags.map((t) => <span>{t}</span>)}\n    </div>\n    <a class=\"link-arrow\" href={href}>詳しく見る →</a>\n  </div>\n</div>\n\n<style>\n  .work-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }\n  .work-thumb { aspect-ratio: 4 / 3; background: var(--accent-soft); overflow: hidden; }\n  .work-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }\n  .work-body { padding: 28px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }\n  .work-body h3 { font-size: 18px; }\n  .work-body p { color: var(--text-muted); font-size: 14px; line-height: 1.7; }\n  .work-tags { display: flex; gap: 8px; flex-wrap: wrap; }\n  .work-tags span { font-size: 11px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; }\n</style>\n\n// src/pages/index.astro\n---\nimport BaseLayout from '../layouts/BaseLayout.astro';\nimport Hero from '../components/Hero.astro';\nimport Card from '../components/Card.astro';\n\nconst works = [\n  { title: 'プロジェクト名 01', description: '作品の簡単な説明がここに入ります。', tags: ['HTML', 'CSS'], href: '#' },\n  { title: 'プロジェクト名 02', description: '作品の簡単な説明がここに入ります。', tags: ['JavaScript'], href: '#' },\n  { title: 'プロジェクト名 03', description: '作品の簡単な説明がここに入ります。', tags: ['HTML', 'CSS'], href: '#' },\n];\n---\n<BaseLayout title=\"わたしのポートフォリオ\">\n  <main>\n    <Hero name=\"つくりながら、学ぶ。\" tagline=\"Astroでウェブサイトをひとつずつ組み立てながら、考えたことや作ったものを記録していくポートフォリオです。\" />\n    <section class=\"section\" id=\"works\">\n      <div class=\"inner\">\n        <div class=\"section-head\">\n          <div>\n            <span class=\"eyebrow\">WORKS</span>\n            <h2>つくったもの</h2>\n          </div>\n          <a class=\"link-arrow\" href=\"/#works\">すべて見る →</a>\n        </div>\n        <div class=\"works-grid\">\n          {works.map((w) => <Card {...w} />)}\n        </div>\n      </div>\n    </section>\n  </main>\n  <footer></footer>\n</BaseLayout>"
+  },
+  {
+    "id": "rest-1",
+    "phase": "rest",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "残りのセクションをつくる",
+    "concept": "ポートフォリオの残りのセクションを、ここで一気に作ります。Copy帯・About（自己紹介とスキル）・History（これまでのこと）の3つです。History は、いつ・何をしてきたかを並べる年表です。日付や中身は、自分のことに書き換えてかまいません。\n\nアイコンは `<svg>` をそのまま書き込みます。Footer だけは次の回で部品にするので、ここではまだ普通に書いておいてOKです。",
+    "steps": [
+      "Works の下に `<section class=\"copy-section\">` を追加し、`.inner.copy-inner` に見出しを書きます",
+      "`<section class=\"section\" id=\"about\">` に `.about-inner`（似顔絵SVG＋自己紹介）と `.skills-row`（`.skill-pill`）を書きます",
+      "`<section class=\"section\" id=\"history\">` に見出し（`.eyebrow` の HISTORY と `<h2>`）と、`<ul class=\"timeline\">` を書きます。中には `<li class=\"timeline-item\">`（日付の `.timeline-date`・`<h3>`・`<p>`）を3つ並べます"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": ""
+      },
+      "newFiles": {}
+    },
+    "checkpoints": [
+      "<section class=\"copy-section\"> がある",
+      "<section id=\"about\"> に .about-inner と .skills-row がある",
+      "<section id=\"history\"> に .timeline があり、中に .timeline-item（日付・見出し・説明）が3つある"
+    ],
+    "targetTags": [
+      "html-structure"
+    ],
+    "answerPatterns": [
+      "copy-section",
+      "id=\"about\"",
+      "id=\"history\""
+    ],
+    "answer": "// src/pages/index.astro（残りのセクションを Works の下に追加）\n<section class=\"copy-section\">\n  <div class=\"inner copy-inner\">\n    <h2>手を動かした分だけ、<br>理解は深くなる。</h2>\n  </div>\n</section>\n\n<section class=\"section\" id=\"about\">\n  <div class=\"inner\">\n    <div class=\"about-inner\">\n      <div class=\"about-portrait\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"12\" cy=\"8\" r=\"4\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M4 20c0-4 3.5-6 8-6s8 2 8 6\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></div>\n      <div>\n        <span class=\"eyebrow\">ABOUT</span>\n        <h2>Your Name</h2>\n        <p class=\"about-bio\">普段は別の分野を学びつつ、空いた時間にAstroでこのポートフォリオサイトを組み立てています。小さな部品(コンポーネント)を一つずつ理解しながら、実際に手を動かして形にしていくことを大事にしています。</p>\n      </div>\n    </div>\n    <div class=\"section-head\">\n      <div>\n        <span class=\"eyebrow\">SKILL</span>\n        <h2>できること</h2>\n      </div>\n    </div>\n    <div class=\"skills-row\">\n      <span class=\"skill-pill\">HTML</span>\n      <span class=\"skill-pill\">CSS</span>\n      <span class=\"skill-pill\">JavaScript</span>\n      <span class=\"skill-pill\">Astro</span>\n      <span class=\"skill-pill\">Git / GitHub</span>\n      <span class=\"skill-pill\">Figma</span>\n    </div>\n  </div>\n</section>\n\n<section class=\"section\" id=\"history\">\n  <div class=\"inner\">\n    <div class=\"section-head\">\n      <div>\n        <span class=\"eyebrow\">HISTORY</span>\n        <h2>これまでのこと</h2>\n      </div>\n    </div>\n    <ul class=\"timeline\">\n      <li class=\"timeline-item\">\n        <span class=\"timeline-date\">2026.04</span>\n        <h3>HTMLとCSSをはじめる</h3>\n        <p>はじめて自分でWebページを作り、タグとスタイルの基本を覚えました。</p>\n      </li>\n      <li class=\"timeline-item\">\n        <span class=\"timeline-date\">2026.07</span>\n        <h3>JavaScriptにふれる</h3>\n        <p>ボタンを押すと動くしくみを作りながら、変数や配列を学びました。</p>\n      </li>\n      <li class=\"timeline-item\">\n        <span class=\"timeline-date\">2026.10</span>\n        <h3>Astroでポートフォリオを作る</h3>\n        <p>部品（コンポーネント）に分けて組み立てる作り方で、このサイトを作っています。</p>\n      </li>\n    </ul>\n  </div>\n</section>"
+  },
+  {
+    "id": "rest-2",
+    "phase": "rest",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "残りのセクションの見た目を整える",
+    "concept": "追加した3つのセクションに、見た目を付けていきます。\n\n`.copy-section` は `var(--accent-soft)` の色帯に、About は `.about-inner` で2カラムに、History は、日付・見出し・説明が縦に並ぶ年表にします（項目の前に小さな点を付けます）。\n\nAbout と History は、どちらも背景色の無い `.section` です。こういうセクションが続くと、上のセクションの下の余白と、下のセクションの上の余白が足し算になって、間が空きすぎてしまいます。そこで `.section + .section`（`.section` のすぐ後ろに続く `.section`）の上の余白を0にします。`+` は「すぐ後ろに続く」という意味の書き方です。ここも、共通の部品を使いながら固有の見た目を足していく流れです。\n\nCSSは、書き方に正解がひとつではありません。手順に出てくるプロパティや数値は一例なので、同じような見た目になっていれば、別の書き方や数値でもOKです。余白・色・大きさは自由に工夫してみてください。\n\n**見た目づくりを飛ばしたいとき**\nCSSで配置や見た目を整えるところは、このチュートリアルの主役（Astro）ではありません。飛ばして先に進みたい人は、下の「答えを見る」を開いて「コピー」ボタンでCSSを写し、答えの見出し（`//` で始まる行）に書いてあるファイル・場所に貼り付けてください。ファイルが2つあるときは、ボタンも2つ出ます。コピペでも、そのまま合格になります。",
+    "steps": [
+      "`.copy-section` に背景色の帯を付けて上下に余白をとり、中の文章を中央寄せにします（例: `background: var(--accent-soft)`・`padding`）",
+      "About の `.about-inner` を、写真と文章の横並び（2カラム）にします。`.skill-pill` は丸タグにします（例: `display: flex`・`gap`）",
+      "History の `.timeline-item` を縦に並べ、項目の前に小さな点を付けます（例: `::before` と `position: absolute`）"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": ""
+      },
+      "newFiles": {}
+    },
+    "checkpoints": [
+      ".copy-section に背景色が付いて、帯のように見える（色は問わない）",
+      "About が2カラム（横並び）になっている（flex・grid など方法は問わない）",
+      "History が、点の付いた日付・見出し・説明が縦に並ぶ年表になっている（点の付け方・数値は問わない）"
+    ],
+    "targetTags": [
+      "css"
+    ],
+    "answerPatterns": [
+      "background:\\s*var\\(--accent-soft\\)"
+    ],
+    "answer": "// src/pages/index.astro の <style> に追加\n.copy-section { padding: 120px 0; background: var(--accent-soft); }\n.copy-inner { max-width: 600px; margin: 0 auto; text-align: center; }\n.copy-inner h2 { font-size: 28px; line-height: 1.6; }\n\n.about-inner { display: flex; gap: 64px; align-items: center; justify-content: center; margin-bottom: 96px; }\n.about-portrait { width: 160px; height: 160px; flex-shrink: 0; border-radius: 8px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; color: var(--accent); }\n.about-inner h2 { font-size: 28px; margin: 8px 0 12px; }\n.about-bio { color: var(--text-muted); font-size: 15px; line-height: 1.9; max-width: 520px; }\n.skills-row { display: flex; gap: 12px; flex-wrap: wrap; }\n.skill-pill { font-size: 14px; border: 1px solid var(--border); border-radius: 999px; padding: 9px 18px; }\n\n.timeline { padding-left: 28px; display: flex; flex-direction: column; gap: 48px; max-width: 640px; }\n.timeline-item { position: relative; }\n.timeline-item::before { content: ''; position: absolute; left: -26px; top: 7px; width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }\n.timeline-date { font-size: 12px; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; }\n.timeline-item h3 { font-size: 18px; margin: 4px 0 6px; }\n.timeline-item p { color: var(--text-muted); font-size: 14px; line-height: 1.8; }\n\n/* 同じ背景のセクションが続くときは、下のセクションの上の余白を0にして、間が空きすぎないようにする */\n.section + .section { padding-top: 0; }\n\n@media (max-width: 720px) {\n  .about-inner { flex-direction: column; text-align: center; }\n}"
+  },
+  {
+    "id": "rest-3",
+    "phase": "rest",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "フッターを仕上げる",
+    "concept": "いよいよ最後のステップ！Footer を `Footer.astro` に切り出して、`BaseLayout` に組み込みます。ロゴ・ひとことのタグライン・リンクが並ぶ、しっかりしたフッターです。\n\nここでのポイントは、Footer を「ページ」ではなく「レイアウト」の中に置くことです。\n\n**① なぜ BaseLayout に置くのか**\nheader-1 で Header を BaseLayout に置いたのと同じで、フッターもどのページでも同じものを一番下に出したいですよね。BaseLayout はすべてのページを包む共通の枠なので、ここに1回書けば、全部のページに自動でフッターが付きます。\n\n**② `<slot />` の下に置く**\nbase-4 で覚えたとおり、`<slot />` は「各ページの中身が入る空き枠」です。その下に `<Footer />` を書けば、「ページの中身 → フッター」の順に並びます。\n```\n<body>\n  <Header />\n  <slot />\n  <Footer />\n</body>\n```\n部品の中で別の部品を使うときも、やり方は同じです。BaseLayout のフロントマターで `import` してから呼び出します。BaseLayout は `src/layouts/` にあるので、パスは `'../components/Footer.astro'` になります。\n\n**よくあるつまずき**\n- `index.astro` に古い `<footer>` が残っていて、フッターが2つ出る\n- import を BaseLayout ではなく index.astro に書いてしまっている\n\nこれで全部そろいます。最後に、名前や作品名を自分のものに書き換えて、あなただけのポートフォリオに仕上げましょう。おつかれさまでした！",
+    "steps": [
+      "`src/components/Footer.astro` を新規作成し、`<footer class=\"site-footer\">` の HTML（ロゴ・タグライン・リンク・著作権）と `<style>` を書きます",
+      "`src/layouts/BaseLayout.astro` で Footer を import します",
+      "BaseLayout の `<slot />` の下に `<Footer />` を追加します",
+      "`src/pages/index.astro` に古い `<footer>` が残っていれば削除します"
+    ],
+    "starter": {
+      "files": {
+        "src/layouts/BaseLayout.astro": "",
+        "src/pages/index.astro": ""
+      },
+      "newFiles": {
+        "src/components/Footer.astro": "<!-- ここに Footer コンポーネントを書く -->\n"
+      }
+    },
+    "checkpoints": [
+      "Footer.astro に <footer class=\"site-footer\"> が書かれている",
+      "Footer.astro に .footer-top・.footer-links・著作権表示がある",
+      "Footer.astro に <style> がある",
+      "BaseLayout.astro で Footer が import・使用されている"
+    ],
+    "targetTags": [
+      "component-import",
+      "layout-slot"
+    ],
+    "answerPatterns": [
+      "site-footer",
+      "footer-links",
+      "import Footer",
+      "<Footer"
+    ],
+    "answer": "// src/components/Footer.astro\n<footer class=\"site-footer\">\n  <div class=\"inner\">\n    <div class=\"footer-top\">\n      <div>\n        <a class=\"logo\" href=\"/#top\">Your Name.</a>\n        <p class=\"footer-tagline\">Astroで学びながらつくる、個人のポートフォリオサイトです。</p>\n      </div>\n      <nav class=\"footer-links\">\n        <a href=\"/#top\">Home</a>\n        <a href=\"/#about\">About</a>\n        <a href=\"/#works\">Works</a>\n      </nav>\n    </div>\n    <div class=\"footer-bottom\">© 2026 Your Name. All rights reserved.</div>\n  </div>\n</footer>\n\n<style>\n  .site-footer { border-top: 1px solid var(--border); padding: 80px 0 40px; }\n  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; margin-bottom: 56px; flex-wrap: wrap; }\n  .footer-tagline { color: var(--text-muted); font-size: 14px; margin-top: 8px; max-width: 300px; }\n  .footer-links { display: flex; gap: 28px; }\n  .footer-links a { font-size: 14px; color: var(--text-muted); }\n  .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; text-align: center; font-size: 12px; color: var(--text-muted); }\n</style>\n\n// src/layouts/BaseLayout.astro（Footer を追加）\n---\nimport '../styles/global.css';\nimport Header from '../components/Header.astro';\nimport Footer from '../components/Footer.astro';\nconst { title } = Astro.props;\n---\n<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>{title}</title>\n  </head>\n  <body>\n    <Header />\n    <slot />\n    <Footer />\n  </body>\n</html>"
+  },
+  {
+    "id": "content-1",
+    "phase": "content",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "作品をデータとして管理する",
+    "concept": "作品の情報を、HTMLに直接書くのではなく「データ」として分けて管理してみます。これが **コンテンツコレクション**。記事や作品を `src/content/` に Markdown で置いておき、型付きで安全に読み出せるAstroのしくみです。\n\nまずはコレクションの“形”（どんな項目を持つか）を `src/content/config.ts` で決めて、作品を1つずつ Markdown ファイルにしていきます。\n\n“形”は `z.object({ ... })` という書き方で指定します（`z` は項目の型をチェックしてくれる道具です）。`z.string()` は「文字列」、`z.array(z.string())` は「文字列のリスト」という意味。むずかしく見えますが、やっているのは「各作品は “タイトル（文字）・説明（文字）・タグ（文字のリスト）” を持つ」と宣言しているだけです。",
+    "steps": [
+      "`src/content/config.ts` を作り、`defineCollection` で `works` コレクションを定義します（schema に title・description・tags）",
+      "`src/content/works/project-01.md` を作り、フロントマターに title・description・tags を書きます（本文に詳細を書きます）",
+      "同じように `project-02.md`・`project-03.md` も作ります"
+    ],
+    "starter": {
+      "files": {},
+      "newFiles": {
+        "src/content/config.ts": "// ここにコレクション定義を書く\n",
+        "src/content/works/project-01.md": "---\n# ここにフロントマター（title・description・tags）を書く\n---\n"
+      }
+    },
+    "checkpoints": [
+      "src/content/config.ts に defineCollection と works コレクションがある",
+      "schema に title・description・tags が定義されている",
+      "src/content/works/ に Markdown が3つあり、フロントマターに title などがある"
+    ],
+    "targetTags": [
+      "content-collections"
+    ],
+    "answerPatterns": [
+      "defineCollection",
+      "astro:content",
+      "export const collections",
+      "z.object"
+    ],
+    "answer": "// src/content/config.ts\nimport { defineCollection, z } from 'astro:content';\n\nconst works = defineCollection({\n  type: 'content',\n  schema: z.object({\n    title: z.string(),\n    description: z.string(),\n    tags: z.array(z.string()),\n  }),\n});\n\nexport const collections = { works };\n\n// src/content/works/project-01.md\n---\ntitle: 'プロジェクト名 01'\ndescription: '作品の説明がここに入ります。'\ntags: ['HTML', 'CSS']\n---\nここに作品の詳細を書きます。\n\n// src/content/works/project-02.md\n---\ntitle: 'プロジェクト名 02'\ndescription: '作品の説明がここに入ります。'\ntags: ['JavaScript']\n---\nここに作品の詳細を書きます。\n\n// src/content/works/project-03.md\n---\ntitle: 'プロジェクト名 03'\ndescription: '作品の説明がここに入ります。'\ntags: ['HTML', 'CSS']\n---\nここに作品の詳細を書きます。"
+  },
+  {
+    "id": "content-2",
+    "phase": "content",
+    "evalMode": "astro",
+    "previewPath": "/",
+    "title": "作品一覧をデータから表示する",
+    "concept": "用意した作品データを、実際にページへ出していきます。works-3 で手で書いた `works` 配列を、content-1 で作ったコレクションに置き換えるイメージです。\n\n**① まとめて取り出す：`getCollection`**\n```\nimport { getCollection } from 'astro:content';\nconst works = await getCollection('works');\n```\n`getCollection('works')` は、`src/content/works/` にある Markdown を全部読んで配列にしてくれます。`await` は「読み終わるまで待ってから次へ進む」という合図です。ファイルを読むのには少し時間がかかるので、これを付けます。\n\n**② 1件の中身：`.data` と `.slug`**\n取り出した1件（`w`）は、手書きの配列とは少し形がちがいます。\n- `w.data` …… Markdown のフロントマターに書いた中身（`w.data.title`・`w.data.description`・`w.data.tags`）\n- `w.slug` …… ファイル名から `.md` を取ったもの（`project-01` など）。URLに使います\n\nなので、前の `{...w}` のままでは渡せません。`title={w.data.title}` のように1つずつ渡します。\n\n**③ リンク先をつくる：テンプレート文字列**\nバッククォートという記号（日本語キーボードでは Shift ＋ @ で入力）で囲んだ文字の中では、`${ }` の中に変数を埋め込めます。下の例の、`/works/` の前と最後にある記号がそれです。\n```\nhref={`/works/${w.slug}`}\n```\nこれで `/works/project-01` のようなURLになります。`'` や `\"` で囲むと埋め込みが効かないので注意してください。\n\n**よくあるつまずき**\n- 手書きの `works` 配列を消し忘れて、同じ名前が2つある\n- `w.title` と書いてしまう（正しくは `w.data.title`）\n- `await` を忘れる",
+    "steps": [
+      "index.astro のフロントマターで `import { getCollection } from 'astro:content';` し、`const works = await getCollection('works');` にします（手書きの works 配列は消します）",
+      "`works.map` を `w.data.title`・`w.data.description`・`w.data.tags` で Card に渡すよう書き換えます",
+      "詳細ページ用に `href={`/works/${w.slug}`}` を渡します"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": "---\nimport BaseLayout from '../layouts/BaseLayout.astro';\nimport Hero from '../components/Hero.astro';\nimport Card from '../components/Card.astro';\n\n// 手書きの作品データ（これを getCollection に置き換える）\nconst works = [\n  { title: 'プロジェクト名 01', description: '作品の説明がここに入ります。', tags: ['HTML', 'CSS'], href: '#' },\n  { title: 'プロジェクト名 02', description: '作品の説明がここに入ります。', tags: ['JavaScript'], href: '#' },\n  { title: 'プロジェクト名 03', description: '作品の説明がここに入ります。', tags: ['HTML', 'CSS'], href: '#' },\n];\n---\n<BaseLayout title=\"わたしのポートフォリオ\">\n  <main>\n    <Hero name=\"つくりながら、学ぶ。\" tagline=\"Astroでウェブサイトをひとつずつ組み立てながら、考えたことや作ったものを記録していくポートフォリオです。\" />\n    <section class=\"section\" id=\"works\">\n      <div class=\"inner\">\n        <div class=\"section-head\">\n          <div>\n            <span class=\"eyebrow\">WORKS</span>\n            <h2>つくったもの</h2>\n          </div>\n          <a class=\"link-arrow\" href=\"/#works\">すべて見る →</a>\n        </div>\n        <div class=\"works-grid\">\n          {works.map((w) => <Card {...w} />)}\n        </div>\n      </div>\n    </section>\n  </main>\n</BaseLayout>\n"
+      },
+      "newFiles": {}
+    },
+    "checkpoints": [
+      "getCollection('works') が使われている",
+      "手書きの works 配列が無くなっている",
+      "w.data.title などコレクションのデータで Card に渡している",
+      "href に /works/${w.slug} を渡している"
+    ],
+    "targetTags": [
+      "content-collections",
+      "template-expression"
+    ],
+    "answerPatterns": [
+      "getCollection",
+      "w.data",
+      "works.map",
+      "/works/"
+    ],
+    "answer": "// src/pages/index.astro（手書き配列 → getCollection）\n---\nimport BaseLayout from '../layouts/BaseLayout.astro';\nimport Hero from '../components/Hero.astro';\nimport Card from '../components/Card.astro';\nimport { getCollection } from 'astro:content';\n\nconst works = await getCollection('works');\n---\n<BaseLayout title=\"わたしのポートフォリオ\">\n  <main>\n    <Hero name=\"つくりながら、学ぶ。\" tagline=\"Astroでウェブサイトをひとつずつ組み立てながら、考えたことや作ったものを記録していくポートフォリオです。\" />\n    <section class=\"section\" id=\"works\">\n      <div class=\"inner\">\n        <div class=\"section-head\">\n          <div>\n            <span class=\"eyebrow\">WORKS</span>\n            <h2>つくったもの</h2>\n          </div>\n          <a class=\"link-arrow\" href=\"/#works\">すべて見る →</a>\n        </div>\n        <div class=\"works-grid\">\n          {works.map((w) => (\n            <Card title={w.data.title} description={w.data.description} tags={w.data.tags} href={`/works/${w.slug}`} />\n          ))}\n        </div>\n      </div>\n    </section>\n\n    <section class=\"copy-section\">\n      <div class=\"inner copy-inner\">\n        <h2>手を動かした分だけ、<br>理解は深くなる。</h2>\n      </div>\n    </section>\n\n    <section class=\"section\" id=\"about\">\n      <div class=\"inner\">\n        <div class=\"about-inner\">\n          <div class=\"about-portrait\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"12\" cy=\"8\" r=\"4\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M4 20c0-4 3.5-6 8-6s8 2 8 6\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></div>\n          <div>\n            <span class=\"eyebrow\">ABOUT</span>\n            <h2>Your Name</h2>\n            <p class=\"about-bio\">普段は別の分野を学びつつ、空いた時間にAstroでこのポートフォリオサイトを組み立てています。小さな部品(コンポーネント)を一つずつ理解しながら、実際に手を動かして形にしていくことを大事にしています。</p>\n          </div>\n        </div>\n        <div class=\"section-head\">\n          <div>\n            <span class=\"eyebrow\">SKILL</span>\n            <h2>できること</h2>\n          </div>\n        </div>\n        <div class=\"skills-row\">\n          <span class=\"skill-pill\">HTML</span>\n          <span class=\"skill-pill\">CSS</span>\n          <span class=\"skill-pill\">JavaScript</span>\n          <span class=\"skill-pill\">Astro</span>\n          <span class=\"skill-pill\">Git / GitHub</span>\n          <span class=\"skill-pill\">Figma</span>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"section\" id=\"history\">\n      <div class=\"inner\">\n        <div class=\"section-head\">\n          <div>\n            <span class=\"eyebrow\">HISTORY</span>\n            <h2>これまでのこと</h2>\n          </div>\n        </div>\n        <ul class=\"timeline\">\n          <li class=\"timeline-item\">\n            <span class=\"timeline-date\">2026.04</span>\n            <h3>HTMLとCSSをはじめる</h3>\n            <p>はじめて自分でWebページを作り、タグとスタイルの基本を覚えました。</p>\n          </li>\n          <li class=\"timeline-item\">\n            <span class=\"timeline-date\">2026.07</span>\n            <h3>JavaScriptにふれる</h3>\n            <p>ボタンを押すと動くしくみを作りながら、変数や配列を学びました。</p>\n          </li>\n          <li class=\"timeline-item\">\n            <span class=\"timeline-date\">2026.10</span>\n            <h3>Astroでポートフォリオを作る</h3>\n            <p>部品（コンポーネント）に分けて組み立てる作り方で、このサイトを作っています。</p>\n          </li>\n        </ul>\n      </div>\n    </section>\n  </main>\n</BaseLayout>\n\n<style>\n  .copy-section { padding: 120px 0; background: var(--accent-soft); }\n  .copy-inner { max-width: 600px; margin: 0 auto; text-align: center; }\n  .copy-inner h2 { font-size: 28px; line-height: 1.6; }\n\n  .about-inner { display: flex; gap: 64px; align-items: center; justify-content: center; margin-bottom: 96px; }\n  .about-portrait { width: 160px; height: 160px; flex-shrink: 0; border-radius: 8px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; color: var(--accent); }\n  .about-inner h2 { font-size: 28px; margin: 8px 0 12px; }\n  .about-bio { color: var(--text-muted); font-size: 15px; line-height: 1.9; max-width: 520px; }\n  .skills-row { display: flex; gap: 12px; flex-wrap: wrap; }\n  .skill-pill { font-size: 14px; border: 1px solid var(--border); border-radius: 999px; padding: 9px 18px; }\n\n  .timeline { padding-left: 28px; display: flex; flex-direction: column; gap: 48px; max-width: 640px; }\n  .timeline-item { position: relative; }\n  .timeline-item::before { content: ''; position: absolute; left: -26px; top: 7px; width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }\n  .timeline-date { font-size: 12px; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; }\n  .timeline-item h3 { font-size: 18px; margin: 4px 0 6px; }\n  .timeline-item p { color: var(--text-muted); font-size: 14px; line-height: 1.8; }\n\n  /* 同じ背景のセクションが続くときは、下のセクションの上の余白を0にして、間が空きすぎないようにする */\n  .section + .section { padding-top: 0; }\n\n  @media (max-width: 720px) {\n    .about-inner { flex-direction: column; text-align: center; }\n  }\n</style>"
+  },
+  {
+    "id": "routing-0",
+    "phase": "routing",
+    "evalMode": "astro",
+    "previewPath": "/works/project-01",
+    "title": "作品の詳細ページを1つ手でつくる",
+    "concept": "作品カードの「詳しく見る」を押すと `/works/project-01` に移動しますが、まだそのページが無いので「404（ページが見つからない）」になります。まずは1作品分の詳細ページを、手で1つ作ってみましょう。\n\n**① ファイルの置き場所が、そのままURLになる**\nAstro では、`src/pages/` の中のどこにファイルを置いたかが、そのままページのURLになります（これをルーティングと呼びます）。\n- `src/pages/index.astro` → `/`\n- `src/pages/works/project-01.astro` → `/works/project-01`\n\n`works` というフォルダを作ってその中に置けば、URLにも `/works/` が付きます。\n\n**② 1つ深いフォルダからの import**\n`src/pages/works/` は `src/pages/` より1段深いので、部品を読み込むときは `../` が2つ要ります。ヘッダーとフッターは BaseLayout が出してくれるので、読み込むのは BaseLayout だけです。\n```\nimport BaseLayout from '../../layouts/BaseLayout.astro';\n```\n`../` は「1つ上のフォルダへ」という意味です。works → pages → src と2回上がってから、layouts や components に入ります。\n\n**③ 中身は手で書く**\nタイトル・タグ・説明・本文は、content-1 で書いた `src/content/works/project-01.md` を見ながら、HTMLにそのまま書き写します。最後に、作品一覧へ戻るリンク（`/#works`）も付けましょう。\n\n**手で作ると困ること**\n作品が3つなら、同じ形のファイルを3つ作ることになります。作品を足すたびにファイルが増え、見た目を直すときは全部を直さないといけません。いま `/works/project-02` を開くと、まだ404のままです。次の単元では、この1ページを「1つのファイルで全作品のページを作る」形に作り替えます。\n\n**よくあるつまずき**\n- ファイルを `src/pages/` の直下に置いてしまう（URLが `/project-01` になります）\n- import の `../` が1つしかない\n- ファイルの拡張子を `.md` にしてしまう（`.astro` にします）",
+    "steps": [
+      "`src/pages/` の中に `works` フォルダを作り、その中に `project-01.astro` を作ります",
+      "フロントマター（`---` と `---` の間）で、`BaseLayout` を import します（`../` を2つ）。ヘッダーとフッターは BaseLayout が出してくれます",
+      "`<BaseLayout title=\"プロジェクト名 01\">` の中に、タグ・`<h1>` のタイトル・説明・本文を書きます",
+      "最後に `<a href=\"/#works\">← Works に戻る</a>` を付け、右のプレビュー（`/works/project-01`）で表示を確かめます"
+    ],
+    "starter": {
+      "files": {},
+      "newFiles": {
+        "src/pages/works/project-01.astro": "---\n// ここに BaseLayout の import を書く\n---\n"
+      }
+    },
+    "checkpoints": [
+      "src/pages/works/project-01.astro がある",
+      "BaseLayout を '../../' から import している",
+      "<BaseLayout title=...> でページの中身を包んでいる",
+      "作品のタイトル（h1）・説明・本文がページに表示されている"
+    ],
+    "targetTags": [
+      "astro-syntax-other",
+      "component-import"
+    ],
+    "answerPatterns": [
+      "\\.\\./\\.\\./layouts/BaseLayout\\.astro",
+      "<BaseLayout title="
+    ],
+    "answer": "// src/pages/works/project-01.astro\n---\nimport BaseLayout from '../../layouts/BaseLayout.astro';\n---\n<BaseLayout title=\"プロジェクト名 01\">\n  <main class=\"work-detail\">\n    <div class=\"inner\">\n      <p class=\"work-detail-tags\">HTML / CSS</p>\n      <h1>プロジェクト名 01</h1>\n      <p class=\"work-detail-desc\">作品の説明がここに入ります。</p>\n      <article class=\"work-detail-body\">\n        <p>ここに作品の詳細を書きます。</p>\n      </article>\n      <a class=\"link-arrow\" href=\"/#works\">← Works に戻る</a>\n    </div>\n  </main>\n</BaseLayout>\n\n<style>\n  .work-detail { padding: 120px 0 140px; }\n  .work-detail .inner { max-width: 720px; }\n  .work-detail-tags { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }\n  .work-detail h1 { font-size: 40px; margin: 10px 0 16px; }\n  .work-detail-desc { color: var(--text-muted); margin-bottom: 32px; }\n  .work-detail-body { line-height: 1.9; margin-bottom: 40px; }\n</style>"
+  },
+  {
+    "id": "routing-1",
+    "phase": "routing",
+    "evalMode": "astro",
+    "previewPath": "/works/project-01",
+    "title": "作品の詳細ページをつくる",
+    "concept": "仕上げは、作品ごとの詳細ページづくりです。前の単元では `project-01.astro` を手で1つ作りました。ここでは、それを「1つのファイルで、全作品のページを作る」形に作り替えます。新しいことが多いので、順番に見ていきましょう。\n\n**① 手で作ったページを作り替える**\n`src/pages/works/project-01.astro` のファイル名を `[slug].astro` に変えて、中身を書き換えます。`project-01.astro` を残したままにすると、`/works/project-01` には手で作ったほうが表示されてしまいます（同じURLのページが2つあると、名前が決まっているほうが優先されるため）。\n\n**② `[slug].astro`：1つのファイルでたくさんのページ**\nファイル名を `[ ]` で囲むと、その部分が「あとから決まる名前」になります（動的ルート）。`src/pages/works/[slug].astro` を1つ作れば、`/works/project-01`・`/works/project-02`…を全部このファイルで作れます。\n\n**③ `getStaticPaths`：どのページを作るかを教える**\nAstro に「`slug` には何が入るのか」と「そのページで使うデータ」を教える関数です。作品の数だけ `{ params, props }` を返します。\n```\nexport async function getStaticPaths() {\n  const items = await getCollection('works');\n  return items.map((item) => ({\n    params: { slug: item.slug },  // URLの [slug] に入る名前\n    props: { entry: item },       // そのページに渡すデータ\n  }));\n}\n```\n- `params` …… URLの `[slug]` の部分に入る名前\n- `props` …… そのページで `Astro.props` として受け取れるデータ（hero-3 の props と同じ受け取り方です）\n\n**④ 本文を表示する：`entry.render()` と `<Content />`**\n`const { Content } = await entry.render();` で、Markdown の本文が「部品」に変わります。`<Content />` と書いた場所に本文が出ます。タイトルなどは content-2 と同じく `entry.data.title` で取り出せます。\n\n**よくあるつまずき**\n- 手で作った `project-01.astro` を残したまま（`/works/project-01` だけ前のページのままになります）\n- `[slug].astro` を `src/pages/works/` ではなく `src/pages/` に置いている（URLが変わります）\n- 1つ深いフォルダにあるので、import のパスは `'../../layouts/BaseLayout.astro'` のように `../` が2つ必要\n- 確かめるときは、プレビューのURLを `/works/project-01` に変えるか、カードの「詳しく見る」から開いてみてください",
+    "steps": [
+      "前の単元で作った `src/pages/works/project-01.astro` のファイル名を `[slug].astro` に変えます（VS Code のエクスプローラーで右クリック →「名前の変更」）",
+      "フロントマターで `getCollection('works')` を使い、`getStaticPaths` で各作品の `params: { slug }` と `props: { entry }` を返します",
+      "`const { entry } = Astro.props;` と `const { Content } = await entry.render();` を書きます",
+      "`<h1>{entry.data.title}</h1>`・タグを表示し、`<Content />` で本文を出します"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/works/project-01.astro": "---\nimport BaseLayout from '../../layouts/BaseLayout.astro';\n---\n<BaseLayout title=\"プロジェクト名 01\">\n  <main class=\"work-detail\">\n    <div class=\"inner\">\n      <p class=\"work-detail-tags\">HTML / CSS</p>\n      <h1>プロジェクト名 01</h1>\n      <p class=\"work-detail-desc\">作品の説明がここに入ります。</p>\n      <article class=\"work-detail-body\">\n        <p>ここに作品の詳細を書きます。</p>\n      </article>\n      <a class=\"link-arrow\" href=\"/#works\">← Works に戻る</a>\n    </div>\n  </main>\n</BaseLayout>\n\n<style>\n  .work-detail { padding: 120px 0 140px; }\n  .work-detail .inner { max-width: 720px; }\n  .work-detail-tags { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }\n  .work-detail h1 { font-size: 40px; margin: 10px 0 16px; }\n  .work-detail-desc { color: var(--text-muted); margin-bottom: 32px; }\n  .work-detail-body { line-height: 1.9; margin-bottom: 40px; }\n</style>\n"
+      },
+      "newFiles": {
+        "src/pages/works/[slug].astro": "---\n// ここに getStaticPaths と詳細ページの表示を書く\n---\n"
+      }
+    },
+    "checkpoints": [
+      "src/pages/works/[slug].astro がある",
+      "getStaticPaths で getCollection から params.slug と props を返している",
+      "entry.data.title などで内容を表示している",
+      "entry.render() の <Content /> で本文を表示している",
+      "src/pages/works/project-01.astro が残っていない（[slug].astro に置き換わっている）"
+    ],
+    "targetTags": [
+      "astro-syntax-other",
+      "content-collections"
+    ],
+    "answerPatterns": [
+      "getStaticPaths",
+      "params:",
+      "entry.render",
+      "<Content"
+    ],
+    "answer": "// src/pages/works/[slug].astro\n---\nimport BaseLayout from '../../layouts/BaseLayout.astro';\nimport { getCollection } from 'astro:content';\n\nexport async function getStaticPaths() {\n  const works = await getCollection('works');\n  return works.map((entry) => ({\n    params: { slug: entry.slug },\n    props: { entry },\n  }));\n}\n\nconst { entry } = Astro.props;\nconst { Content } = await entry.render();\n---\n<BaseLayout title={entry.data.title}>\n  <main class=\"work-detail\">\n    <div class=\"inner\">\n      <p class=\"work-detail-tags\">{entry.data.tags.join(' / ')}</p>\n      <h1>{entry.data.title}</h1>\n      <p class=\"work-detail-desc\">{entry.data.description}</p>\n      <article class=\"work-detail-body\">\n        <Content />\n      </article>\n      <a class=\"link-arrow\" href=\"/#works\">← Works に戻る</a>\n    </div>\n  </main>\n</BaseLayout>\n\n<style>\n  .work-detail { padding: 120px 0 140px; }\n  .work-detail .inner { max-width: 720px; }\n  .work-detail-tags { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }\n  .work-detail h1 { font-size: 40px; margin: 10px 0 16px; }\n  .work-detail-desc { color: var(--text-muted); margin-bottom: 32px; }\n  .work-detail-body { line-height: 1.9; margin-bottom: 40px; }\n</style>"
+  },
+  {
+    "id": "routing-2",
+    "phase": "routing",
+    "evalMode": "astro",
+    "previewPath": "/works",
+    "title": "作品一覧ページをつくる",
+    "concept": "トップの Works にある「すべて見る →」は、いまは `/#works`（同じページの Works の場所）に飛ぶだけです。作品が増えても全部を見られる「作品一覧ページ」（`/works`）を作って、そこへ移動するようにしましょう。\n\n**① フォルダの中の index.astro は、そのフォルダのURLになる**\n`src/pages/index.astro` が `/` になったのと同じしくみで、`src/pages/works/index.astro` は `/works` になります。詳細ページの `[slug].astro` と同じフォルダに並べて置けます。\n- `src/pages/works/index.astro` → `/works`\n- `src/pages/works/[slug].astro` → `/works/project-01` など\n\n**② これまでの部品を組み合わせる**\n新しく覚えることはほとんどありません。content-2 と同じように `getCollection('works')` で作品を取り出し、works-3 で作った `Card` で並べます。1つ深いフォルダなので、import の `../` は2つです（routing-0 と同じ）。\n```\nimport BaseLayout from '../../layouts/BaseLayout.astro';\nimport Card from '../../components/Card.astro';\nimport { getCollection } from 'astro:content';\n```\n\n**③ 並べ方のCSSは書かなくてよい**\n`.section`・`.section-head`・`.works-grid` は、works-2 で `global.css` に書きました。`global.css` はどのページにも効くので、この一覧ページでもそのまま同じ並べ方になります。どのページでも使う形を `global.css` に置いておくと、ページを増やすたびに書き直さずに済みます。\n\n**④ 「すべて見る」のリンク先を変える**\n`src/pages/index.astro` の Works の見出しにある「すべて見る →」の `href` を、`/#works` から `/works` に変えます。\n\n**よくあるつまずき**\n- `src/pages/works/` の中に `works.astro` という名前で作ってしまう（URLが `/works/works` になります）。フォルダの中では `index.astro` です",
+    "steps": [
+      "`src/pages/works/` の中に `index.astro` を作ります（詳細ページの `[slug].astro` と同じフォルダ）",
+      "フロントマターで `BaseLayout`・`Card` と `getCollection` を import し、`const works = await getCollection('works');` を書きます",
+      "`<BaseLayout title=\"作品一覧\">` の中に見出し（`.eyebrow` の WORKS と `<h2>`）を書き、`.works-grid` の中に `works.map` で `<Card>` を並べます（`href={`/works/${w.slug}`}`）",
+      "`src/pages/index.astro` の「すべて見る →」の `href` を `/works` に変え、プレビューのトップで押して一覧ページに移動することを確かめます"
+    ],
+    "starter": {
+      "files": {
+        "src/pages/index.astro": "---\nimport BaseLayout from '../layouts/BaseLayout.astro';\nimport Hero from '../components/Hero.astro';\nimport Card from '../components/Card.astro';\nimport { getCollection } from 'astro:content';\n\nconst works = await getCollection('works');\n---\n<BaseLayout title=\"わたしのポートフォリオ\">\n  <main>\n    <Hero name=\"つくりながら、学ぶ。\" tagline=\"Astroでウェブサイトをひとつずつ組み立てながら、考えたことや作ったものを記録していくポートフォリオです。\" />\n    <section class=\"section\" id=\"works\">\n      <div class=\"inner\">\n        <div class=\"section-head\">\n          <div>\n            <span class=\"eyebrow\">WORKS</span>\n            <h2>つくったもの</h2>\n          </div>\n          <a class=\"link-arrow\" href=\"/#works\">すべて見る →</a>\n        </div>\n        <div class=\"works-grid\">\n          {works.map((w) => (\n            <Card title={w.data.title} description={w.data.description} tags={w.data.tags} href={`/works/${w.slug}`} />\n          ))}\n        </div>\n      </div>\n    </section>\n\n    <section class=\"copy-section\">\n      <div class=\"inner copy-inner\">\n        <h2>手を動かした分だけ、<br>理解は深くなる。</h2>\n      </div>\n    </section>\n\n    <section class=\"section\" id=\"about\">\n      <div class=\"inner\">\n        <div class=\"about-inner\">\n          <div class=\"about-portrait\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"12\" cy=\"8\" r=\"4\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M4 20c0-4 3.5-6 8-6s8 2 8 6\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></div>\n          <div>\n            <span class=\"eyebrow\">ABOUT</span>\n            <h2>Your Name</h2>\n            <p class=\"about-bio\">普段は別の分野を学びつつ、空いた時間にAstroでこのポートフォリオサイトを組み立てています。小さな部品(コンポーネント)を一つずつ理解しながら、実際に手を動かして形にしていくことを大事にしています。</p>\n          </div>\n        </div>\n        <div class=\"section-head\">\n          <div>\n            <span class=\"eyebrow\">SKILL</span>\n            <h2>できること</h2>\n          </div>\n        </div>\n        <div class=\"skills-row\">\n          <span class=\"skill-pill\">HTML</span>\n          <span class=\"skill-pill\">CSS</span>\n          <span class=\"skill-pill\">JavaScript</span>\n          <span class=\"skill-pill\">Astro</span>\n          <span class=\"skill-pill\">Git / GitHub</span>\n          <span class=\"skill-pill\">Figma</span>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"section\" id=\"history\">\n      <div class=\"inner\">\n        <div class=\"section-head\">\n          <div>\n            <span class=\"eyebrow\">HISTORY</span>\n            <h2>これまでのこと</h2>\n          </div>\n        </div>\n        <ul class=\"timeline\">\n          <li class=\"timeline-item\">\n            <span class=\"timeline-date\">2026.04</span>\n            <h3>HTMLとCSSをはじめる</h3>\n            <p>はじめて自分でWebページを作り、タグとスタイルの基本を覚えました。</p>\n          </li>\n          <li class=\"timeline-item\">\n            <span class=\"timeline-date\">2026.07</span>\n            <h3>JavaScriptにふれる</h3>\n            <p>ボタンを押すと動くしくみを作りながら、変数や配列を学びました。</p>\n          </li>\n          <li class=\"timeline-item\">\n            <span class=\"timeline-date\">2026.10</span>\n            <h3>Astroでポートフォリオを作る</h3>\n            <p>部品（コンポーネント）に分けて組み立てる作り方で、このサイトを作っています。</p>\n          </li>\n        </ul>\n      </div>\n    </section>\n  </main>\n</BaseLayout>\n\n<style>\n  .copy-section { padding: 120px 0; background: var(--accent-soft); }\n  .copy-inner { max-width: 600px; margin: 0 auto; text-align: center; }\n  .copy-inner h2 { font-size: 28px; line-height: 1.6; }\n\n  .about-inner { display: flex; gap: 64px; align-items: center; justify-content: center; margin-bottom: 96px; }\n  .about-portrait { width: 160px; height: 160px; flex-shrink: 0; border-radius: 8px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; color: var(--accent); }\n  .about-inner h2 { font-size: 28px; margin: 8px 0 12px; }\n  .about-bio { color: var(--text-muted); font-size: 15px; line-height: 1.9; max-width: 520px; }\n  .skills-row { display: flex; gap: 12px; flex-wrap: wrap; }\n  .skill-pill { font-size: 14px; border: 1px solid var(--border); border-radius: 999px; padding: 9px 18px; }\n\n  .timeline { padding-left: 28px; display: flex; flex-direction: column; gap: 48px; max-width: 640px; }\n  .timeline-item { position: relative; }\n  .timeline-item::before { content: ''; position: absolute; left: -26px; top: 7px; width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }\n  .timeline-date { font-size: 12px; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; }\n  .timeline-item h3 { font-size: 18px; margin: 4px 0 6px; }\n  .timeline-item p { color: var(--text-muted); font-size: 14px; line-height: 1.8; }\n\n  /* 同じ背景のセクションが続くときは、下のセクションの上の余白を0にして、間が空きすぎないようにする */\n  .section + .section { padding-top: 0; }\n\n  @media (max-width: 720px) {\n    .about-inner { flex-direction: column; text-align: center; }\n  }\n</style>\n"
+      },
+      "newFiles": {
+        "src/pages/works/index.astro": "---\n// ここに BaseLayout・Card と getCollection の import を書く\n---\n"
+      }
+    },
+    "checkpoints": [
+      "src/pages/works/index.astro がある",
+      "getCollection('works') の結果を map して Card で並べ、href が /works/${slug} になっている",
+      "BaseLayout と Card を '../../' から import して使っている",
+      "src/pages/index.astro の「すべて見る」の href が /works になっている"
+    ],
+    "targetTags": [
+      "astro-syntax-other",
+      "content-collections",
+      "component-import"
+    ],
+    "answerPatterns": [
+      "\\.\\./\\.\\./components/Card\\.astro",
+      "getCollection\\('works'\\)",
+      "href=\"\\/works\""
+    ],
+    "answer": "// src/pages/works/index.astro\n---\nimport BaseLayout from '../../layouts/BaseLayout.astro';\nimport Card from '../../components/Card.astro';\nimport { getCollection } from 'astro:content';\n\nconst works = await getCollection('works');\n---\n<BaseLayout title=\"作品一覧\">\n  <main class=\"section\">\n    <div class=\"inner\">\n      <div class=\"section-head\">\n        <div>\n          <span class=\"eyebrow\">WORKS</span>\n          <h2>作品一覧</h2>\n        </div>\n        <a class=\"link-arrow\" href=\"/\">← トップに戻る</a>\n      </div>\n      <div class=\"works-grid\">\n        {works.map((w) => (\n          <Card title={w.data.title} description={w.data.description} tags={w.data.tags} href={`/works/${w.slug}`} />\n        ))}\n      </div>\n    </div>\n  </main>\n</BaseLayout>\n\n// src/pages/index.astro（「すべて見る」のリンク先を /works に）\n---\nimport BaseLayout from '../layouts/BaseLayout.astro';\nimport Hero from '../components/Hero.astro';\nimport Card from '../components/Card.astro';\nimport { getCollection } from 'astro:content';\n\nconst works = await getCollection('works');\n---\n<BaseLayout title=\"わたしのポートフォリオ\">\n  <main>\n    <Hero name=\"つくりながら、学ぶ。\" tagline=\"Astroでウェブサイトをひとつずつ組み立てながら、考えたことや作ったものを記録していくポートフォリオです。\" />\n    <section class=\"section\" id=\"works\">\n      <div class=\"inner\">\n        <div class=\"section-head\">\n          <div>\n            <span class=\"eyebrow\">WORKS</span>\n            <h2>つくったもの</h2>\n          </div>\n          <a class=\"link-arrow\" href=\"/works\">すべて見る →</a>\n        </div>\n        <div class=\"works-grid\">\n          {works.map((w) => (\n            <Card title={w.data.title} description={w.data.description} tags={w.data.tags} href={`/works/${w.slug}`} />\n          ))}\n        </div>\n      </div>\n    </section>\n\n    <section class=\"copy-section\">\n      <div class=\"inner copy-inner\">\n        <h2>手を動かした分だけ、<br>理解は深くなる。</h2>\n      </div>\n    </section>\n\n    <section class=\"section\" id=\"about\">\n      <div class=\"inner\">\n        <div class=\"about-inner\">\n          <div class=\"about-portrait\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"12\" cy=\"8\" r=\"4\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M4 20c0-4 3.5-6 8-6s8 2 8 6\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></div>\n          <div>\n            <span class=\"eyebrow\">ABOUT</span>\n            <h2>Your Name</h2>\n            <p class=\"about-bio\">普段は別の分野を学びつつ、空いた時間にAstroでこのポートフォリオサイトを組み立てています。小さな部品(コンポーネント)を一つずつ理解しながら、実際に手を動かして形にしていくことを大事にしています。</p>\n          </div>\n        </div>\n        <div class=\"section-head\">\n          <div>\n            <span class=\"eyebrow\">SKILL</span>\n            <h2>できること</h2>\n          </div>\n        </div>\n        <div class=\"skills-row\">\n          <span class=\"skill-pill\">HTML</span>\n          <span class=\"skill-pill\">CSS</span>\n          <span class=\"skill-pill\">JavaScript</span>\n          <span class=\"skill-pill\">Astro</span>\n          <span class=\"skill-pill\">Git / GitHub</span>\n          <span class=\"skill-pill\">Figma</span>\n        </div>\n      </div>\n    </section>\n\n    <section class=\"section\" id=\"history\">\n      <div class=\"inner\">\n        <div class=\"section-head\">\n          <div>\n            <span class=\"eyebrow\">HISTORY</span>\n            <h2>これまでのこと</h2>\n          </div>\n        </div>\n        <ul class=\"timeline\">\n          <li class=\"timeline-item\">\n            <span class=\"timeline-date\">2026.04</span>\n            <h3>HTMLとCSSをはじめる</h3>\n            <p>はじめて自分でWebページを作り、タグとスタイルの基本を覚えました。</p>\n          </li>\n          <li class=\"timeline-item\">\n            <span class=\"timeline-date\">2026.07</span>\n            <h3>JavaScriptにふれる</h3>\n            <p>ボタンを押すと動くしくみを作りながら、変数や配列を学びました。</p>\n          </li>\n          <li class=\"timeline-item\">\n            <span class=\"timeline-date\">2026.10</span>\n            <h3>Astroでポートフォリオを作る</h3>\n            <p>部品（コンポーネント）に分けて組み立てる作り方で、このサイトを作っています。</p>\n          </li>\n        </ul>\n      </div>\n    </section>\n  </main>\n</BaseLayout>\n\n<style>\n  .copy-section { padding: 120px 0; background: var(--accent-soft); }\n  .copy-inner { max-width: 600px; margin: 0 auto; text-align: center; }\n  .copy-inner h2 { font-size: 28px; line-height: 1.6; }\n\n  .about-inner { display: flex; gap: 64px; align-items: center; justify-content: center; margin-bottom: 96px; }\n  .about-portrait { width: 160px; height: 160px; flex-shrink: 0; border-radius: 8px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; color: var(--accent); }\n  .about-inner h2 { font-size: 28px; margin: 8px 0 12px; }\n  .about-bio { color: var(--text-muted); font-size: 15px; line-height: 1.9; max-width: 520px; }\n  .skills-row { display: flex; gap: 12px; flex-wrap: wrap; }\n  .skill-pill { font-size: 14px; border: 1px solid var(--border); border-radius: 999px; padding: 9px 18px; }\n\n  .timeline { padding-left: 28px; display: flex; flex-direction: column; gap: 48px; max-width: 640px; }\n  .timeline-item { position: relative; }\n  .timeline-item::before { content: ''; position: absolute; left: -26px; top: 7px; width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }\n  .timeline-date { font-size: 12px; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; }\n  .timeline-item h3 { font-size: 18px; margin: 4px 0 6px; }\n  .timeline-item p { color: var(--text-muted); font-size: 14px; line-height: 1.8; }\n\n  /* 同じ背景のセクションが続くときは、下のセクションの上の余白を0にして、間が空きすぎないようにする */\n  .section + .section { padding-top: 0; }\n\n  @media (max-width: 720px) {\n    .about-inner { flex-direction: column; text-align: center; }\n  }\n</style>"
+  }
+]

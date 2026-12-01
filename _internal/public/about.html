@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>はじめに | Astro学習支援AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  /* 2026-11-23 ユーザーテスト:「最初にこのデザインのポートフォリオを作ると伝えたい」「Astroとは？のページがほしい」 */
+  .ab-sec {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 22px 24px; margin-bottom: 18px;
+  }
+  .ab-sec h2 {
+    font-family: var(--font-head, inherit); font-size: 19px; font-weight: 800;
+    margin: 0 0 10px; color: var(--ink);
+  }
+  .ab-sec p, .ab-sec li { font-size: 14px; line-height: 1.95; color: var(--ink); }
+  .ab-sec p { margin: 0 0 10px; }
+  .ab-sec code {
+    font-family: var(--font-code, monospace); font-size: 12.5px;
+    background: var(--ground); padding: 1px 5px; border-radius: 5px;
+  }
+  .ab-sec strong { color: var(--accent-deep); }
+  .ab-preview {
+    position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 10px; background: #fff; margin: 12px 0 10px;
+  }
+  /* 実寸の 1280px 幅で描いて縮小する（スマホ幅のレイアウトではなく、完成形をそのまま見せる） */
+  .ab-preview iframe {
+    position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0;
+    transform-origin: 0 0; pointer-events: none;
+  }
+  .ab-points { margin: 6px 0 0; padding-left: 1.3em; }
+  .ab-points li { margin-bottom: 8px; }
+  .ab-steps { counter-reset: step; list-style: none; margin: 6px 0 0; padding: 0; }
+  .ab-steps li { position: relative; padding-left: 38px; margin-bottom: 12px; }
+  .ab-steps li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent-deep);
+    font-family: var(--font-head, inherit); font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ab-code {
+    background: var(--ground); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; margin: 10px 0; font-family: var(--font-code, monospace);
+    font-size: 12.5px; line-height: 1.7; white-space: pre; overflow-x: auto;
+  }
+  .ab-flow { list-style: none; margin: 10px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .ab-flow li {
+    display: flex; gap: 10px; align-items: flex-start; margin: 0;
+    padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground);
+    font-size: 13px; line-height: 1.7;
+  }
+  .ab-flow__num {
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 800; font-size: 12.5px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  @media (max-width: 860px) { .ab-flow { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .ab-flow { grid-template-columns: 1fr; } }
+  .ab-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  @media (max-width: 640px) { .ab-sec { padding: 18px 16px; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">Astro学習支援AI</span>
+  </div>
+  <nav class="mainnav" aria-label="ページ切替">
+    <a href="index.html">ホーム</a>
+    <a href="about.html" class="active" aria-current="page">はじめに</a>
+    <a href="roadmap.html">学習の道のり</a>
+    <a href="notebook.html">苦手ノート</a>
+    <a href="glossary.html">用語集</a>
+    <a href="settings.html">設定</a>
+  </nav>
+</header>
+
+<main class="page">
+  <section class="hero hero-slim">
+    <h1 class="hero-title">はじめに</h1>
+    <p class="hero-sub">これから何を作るのか、Astro（アストロ）とは何かを、先にかんたんに紹介します。3分ほどで読めます。</p>
+  </section>
+
+  <section class="ab-sec">
+    <h2>これから作るもの</h2>
+    <p>このアプリでは、<strong>下のデザインのポートフォリオサイト</strong>（自分の作品や経歴を紹介するサイト）を、自分の手で1から作ります。</p>
+    <div class="ab-preview" id="ab-preview">
+      <iframe src="reference/index.html" title="完成イメージ" tabindex="-1" loading="lazy"></iframe>
+    </div>
+    <p>いきなり全部は作りません。ページの骨組み → ヘッダー → トップの見出し → 作品一覧…と、<strong>1つずつ部品を足していく</strong>うちに、この形になります。問題を解いている画面でも「完成イメージ」でいつでも見比べられます。</p>
+    <div class="ab-actions">
+      <a class="btn btn-ghost btn-sm" href="reference/index.html" target="_blank" rel="noopener">完成イメージを大きく開く</a>
+    </div>
+  </section>
+
+  <section class="ab-sec">
+    <h2>Astro とは？</h2>
+    <p>Astro は、<strong>Webサイトを作るための道具</strong>（フレームワーク＝作るときの決まりと便利な機能のセット）です。HTML と CSS が書ければ始められます。</p>
+    <ul class="ab-points">
+      <li><strong>部品に分けて組み立てる</strong>：ヘッダーやボタンを1回「部品」（コンポーネント）として作れば、どのページでも使い回せます。直すときも1か所だけで済みます。</li>
+      <li><strong>.astro ファイルは「HTML ＋ ちょっとだけ JavaScript」</strong>：ファイルの先頭の <code>---</code> と <code>---</code> のあいだに、値や読み込む部品を書きます。その下は、ほぼいつもの HTML です。</li>
+      <li><strong>できあがりは普通の HTML</strong>：見る人のブラウザには、ふつうの HTML と CSS が届きます。だから表示が速いのも特長です。</li>
+    </ul>
+    <div class="ab-code">---
+const name = 'わたし';
+---
+&lt;h1&gt;{name} のポートフォリオ&lt;/h1&gt;</div>
+    <p>上のように書くと、<code>{name}</code> のところに「わたし」が入って表示されます。こうした書き方を、問題を解きながら少しずつ覚えていきます。</p>
+  </section>
+
+  <section class="ab-sec">
+    <h2>苦手に合わせて、AIが問題を作ります</h2>
+    <p>ふつうのAIは、聞いたらその場で答えて終わりです。このアプリは、<strong>あなたが間違えたところを覚えておいて、あとでその苦手だけを練習する問題をAIが新しく作ります</strong>。</p>
+    <ol class="ab-flow">
+      <li><span class="ab-flow__num">1</span><span><strong>間違える</strong><br />提出してうまくいかなかったところを、AI先生が見つけます。</span></li>
+      <li><span class="ab-flow__num">2</span><span><strong>苦手ノートに記録</strong><br />「部品の読み込み（import）」のように、つまずいた中身が残ります。</span></li>
+      <li><span class="ab-flow__num">3</span><span><strong>AIが練習問題を作る</strong><br />記録した苦手に合わせて、毎回ちがう問題をその場で作ります。</span></li>
+      <li><span class="ab-flow__num">4</span><span><strong>合格すると苦手が消える</strong><br />解けたら苦手ノートから減っていきます。</span></li>
+    </ol>
+    <p>練習問題は、次のどこからでも始められます。</p>
+    <ul class="ab-points">
+      <li>上のナビの <strong>「苦手ノート」</strong>（苦手があると赤い数字が付きます）の「練習する →」</li>
+      <li>問題に合格したあと、苦手が残っていれば出る <strong>「苦手を練習する」</strong>ボタン</li>
+      <li>「学習の道のり」とホームの上に出る <strong>「苦手が ○ 件あります」</strong>の帯</li>
+    </ul>
+  </section>
+
+  <section class="ab-sec">
+    <h2>進め方</h2>
+    <ol class="ab-steps">
+      <li>「学習の道のり」から問題を開き、説明と手順を読みます。</li>
+      <li>VS Code で、作業フォルダのファイルを書きます。</li>
+      <li>右のプレビューで、書いた結果を確かめます。</li>
+      <li>「提出する」を押すと、AI先生が「よかったところ」と「ヒント」を返します。わからない言葉は、問題の画面からAI先生に質問できます。</li>
+      <li>つまずいたところは「苦手ノート」に記録され、あとで<strong>その苦手に合わせた復習問題</strong>が出ます。</li>
+    </ol>
+    <div class="ab-actions">
+      <a class="btn btn-ghost" href="index.html">ホームに戻る</a>
+    </div>
+  </section>
+</main>
+
+<script src="common.js"></script>
+<script>
+  // ホームの「はじめに」の帯を、次からは控えめにする
+  try { localStorage.setItem('aboutSeen', '1'); } catch { /* 使えなくても困らない */ }
+  // 完成イメージを枠の幅に合わせて縮小する
+  (() => {
+    const box = document.getElementById('ab-preview');
+    const frame = box && box.querySelector('iframe');
+    if (!frame) return;
+    const fit = () => { frame.style.transform = `scale(${box.clientWidth / 1280})`; };
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+</script>
+</body>
+</html>
