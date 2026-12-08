@@ -623,6 +623,90 @@ const onSubmit = async () => {
     const picked = Object.fromEntries(Object.entries(answerFiles).filter(([p]) => keep.includes(p)));
     if (Object.keys(picked).length) gradedFiles = picked;
   }
+  // ---- CSSを貼る単元（evalMode: 'paste'。2026-12-08 CSSは書かせず貼るだけに）----
+  // AIは使わず、①貼ったCSSがあるか ②CSSが目印にするクラス名がHTMLにあるか を機械的に確かめる。
+  // 貼る方式では、HTMLのクラス名の打ち間違いがあると、エラーも出ずにCSSが黙って効かなくなるため
+  if (current.paste) {
+    const pz = current.paste;
+    const fileName = (p) => p.split('/').pop();
+    const read = (p) => String(gradedFiles[p] || '').replace(/<!--[\s\S]*?-->/g, '');
+    const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const problemsFound = [];
+    (pz.styleFiles || []).forEach((p) => {
+      if (!/<style[^>]*>[\s\S]*?<\/style>/i.test(read(p))) problemsFound.push(`\`${fileName(p)}\` の中に \`<style>\` が見つかりません。上の「貼るCSS」をコピーして、手順の場所に貼り、保存してください。`);
+    });
+    const missingRules = (pz.rules || []).filter((r) => !new RegExp(escRe(r.sel) + '\\s*[{,]').test(read(r.file)));
+    if (missingRules.length && !problemsFound.length) {
+      const byFile = {};
+      missingRules.forEach((r) => { (byFile[r.file] = byFile[r.file] || []).push('`' + r.sel + '`'); });
+      Object.entries(byFile).forEach(([f, sels]) => problemsFound.push(`\`${fileName(f)}\` に、貼るはずのCSS（${sels.join('・')} など）が見つかりません。手順の場所に貼って、保存してください。`));
+    }
+    let result;
+    if (problemsFound.length) {
+      result = {
+        passed: false,
+        good: 'ファイルは見つかりました。',
+        fix: problemsFound.map((s, i) => (problemsFound.length > 1 ? `${i + 1}. ` : '') + s).join('\n'),
+      };
+    } else {
+      const classes = new Set();
+      (pz.htmlFiles || []).forEach((p) => {
+        const html = read(p).replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '').replace(/^\s*---[\s\S]*?\n---/, '');
+        for (const m of html.matchAll(/\bclass\s*=\s*["']([^"']*)["']/g)) m[1].split(/\s+/).filter(Boolean).forEach((c) => classes.add(c));
+      });
+      const missingCls = pz.selectors.filter((s) => !classes.has(s));
+      // 打ち間違いの候補（形のいちばん近いクラス名。3文字以内の違いだけ）
+      const dist = (a, b) => {
+        const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+        for (let j = 1; j <= b.length; j++) d[0][j] = j;
+        for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+          d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        }
+        return d[a.length][b.length];
+      };
+      const unknown = [...classes].filter((c) => !pz.selectors.includes(c));
+      const guess = (s) => {
+        const best = unknown.map((c) => [c, dist(s, c)]).sort((a, b) => a[1] - b[1])[0];
+        return best && best[1] <= 3 ? best[0] : null;
+      };
+      if (missingCls.length) {
+        const where = (pz.htmlFiles || []).map(fileName).join('・');
+        const lines = missingCls.map((s, i) => {
+          const g = guess(s);
+          return `${i + 1}. CSSの \`.${s}\` に当たるクラスが、HTMLに見つかりません。` + (g
+            ? `HTMLでは \`class="…${g}…"\` になっています。\`${s}\` の打ち間違いではありませんか？`
+            : `${pz.from} で書いた要素に \`class="${s}"\` があるか、${where} を確かめてください。`);
+        });
+        result = {
+          passed: false,
+          good: 'CSSは貼れています。書く場所も合っています。',
+          fix: ['クラス名が合っていないので、貼ったCSSの一部が効いていません（エラーは出ないので、見た目だけが変わらない状態です）。', ...lines, 'HTMLのクラス名を直して保存すると、プレビューの見た目も変わるはずです。'].join('\n'),
+        };
+      } else {
+        const places = [...new Set([...(pz.rules || []).map((r) => r.file)])].map((f) => '`' + fileName(f) + '`').join(' と ');
+        result = {
+          passed: true,
+          good: `CSSを ${places} に貼れました。CSSが目印にしているクラス名（${pz.selectors.map((s) => '`' + s + '`').join('・')}）も、すべてHTMLと合っています。`,
+          fix: '特にありません。',
+          tip: pz.tip || '',
+        };
+      }
+    }
+    renderResult(result);
+    try {
+      const recData = await postJson('/api/record', {
+        problemId: current.id, problemTitle: current.title, passed: !!result.passed, weaknesses: [], targetTags: current.targetTags || [],
+      });
+      memory = recData.memory;
+      setNotebookBadge(memory);
+      setStatus('確認が終わりました（この単元はAIを使わずに確かめています）。');
+    } catch (e) {
+      setStatus(`エラー: ${e.message}`);
+    }
+    if (result.passed && !current.standalone) $('next-problem-btn').hidden = false;
+    return;
+  }
+
   const code = serializeFiles(gradedFiles);
   setBusy(true);
   startTimer('AI先生がコードを読んでいます…');

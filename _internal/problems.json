@@ -186,15 +186,14 @@
   {
     "id": "header-2",
     "phase": "header",
-    "evalMode": "astro",
+    "evalMode": "paste",
     "previewPath": "/",
-    "title": "ヘッダーの見た目を整える",
-    "concept": "次は Header に見た目を付けます。ここがAstroの気持ちいいところ。\n\n`.astro` の中に書いた `<style>` は、そのファイルの中だけに効きます（スコープ付き、と言います）。他の部品やページには影響しないので、クラス名がぶつかる心配をせずに、気軽に名前を付けられます。\n\nサイト共通の土台は `global.css`、部品ごとの見た目は各ファイルの `<style>` に。そんなふうに使い分けていきます。\n\n今回のCSSは、書き方に正解がひとつではありません。「スクロールしてもヘッダーが上に残る」「ロゴが左・ナビが右に横並び」の見た目になっていればOKです。上に残すには `position: sticky` でも `position: fixed` でも構いません（`fixed` はページの流れから外れるので、あとで下の中身に重なったら余白を足して調整しましょう）。余白や色、フォントは自由に工夫してみてください。\n\n（「スコープ付き <style>」は上のナビの用語集にもまとめてあります）\n\n**見た目づくりを飛ばしたいとき**\nCSSで配置や見た目を整えるところは、このチュートリアルの主役（Astro）ではありません。飛ばして先に進みたい人は、下の「答えを見る」を開いて「コピー」ボタンでCSSを写し、答えの見出し（`//` で始まる行）に書いてあるファイル・場所に貼り付けてください。ファイルが2つあるときは、ボタンも2つ出ます。コピペでも、そのまま合格になります。",
+    "title": "ヘッダーの見た目を付ける（CSSは貼るだけ）",
+    "concept": "次は Header に見た目を付けます。CSSの書き方そのものはこの教材の主役ではないので、**CSSは下のものを貼るだけでOK**です。ここで覚えてほしいのは「どこに書くか」です。\n\n**ポイント：`.astro` の中の `<style>` は、そのファイルの中だけに効きます**（スコープ付き、と言います）。Header.astro に書いたCSSは Header の中だけに効き、ほかの部品やページには影響しません。だから `.logo` のような短い名前でも、ほかとぶつかる心配がありません。\n\nサイト全体で使う土台（色の変数や `.inner`）は `global.css`、この部品だけの見た目は部品の `<style>` に。この使い分けがAstroの基本です。\n\n**貼るCSS**（`src/components/Header.astro` のいちばん最後（`</header>` の下）に貼ります）\n```\n<style>\n  .header { border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 10; }\n  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; }\n  .logo { font-family: var(--font-serif); font-size: 19px; font-weight: 600; }\n  .header-nav { display: flex; gap: 32px; }\n  .header-nav a { font-size: 14px; letter-spacing: 0.04em; color: var(--text-muted); }\n  .header-nav a:hover { color: var(--accent); }\n</style>\n```\n\nこのCSSは、header-1 で書いたクラス名（`header`・`header-inner`・`logo`・`header-nav`）を目印にして効きます。クラス名が1文字でも違うと、エラーは出ずに**その部分だけ見た目が変わりません**。提出すると、クラス名が合っているかをアプリが確かめます（AIは使わないので、すぐ結果が出ます）。",
     "steps": [
-      "`Header.astro` の最後に `<style>` タグを追加します",
-      "スクロールしてもヘッダーが画面の上に残るようにします（`position: sticky` や `position: fixed` など）",
-      "ロゴを左、ナビを右に、横一列でそろえます",
-      "ナビ（`.header-nav`）にも `display: flex` と `gap` などを指定して、リンクを間隔をあけて横に並べます（`<a>` はもともと横に並びますが、間隔をそろえるために並べ方を指定します）。余白・色・フォントなど、ほかの見た目は自由に整えてOKです"
+      "上の「コピー」ボタンでCSSをコピーします",
+      "`src/components/Header.astro` のいちばん最後（`</header>` の下）に貼ります。保存します",
+      "プレビューで「ヘッダーが上に残り、ロゴが左・ナビが右に並んでいる」ことを確かめたら、「提出する」を押します"
     ],
     "starter": {
       "files": {
@@ -203,10 +202,9 @@
       "newFiles": {}
     },
     "checkpoints": [
-      "<style> タグが Header.astro にある",
-      ".header に position: sticky または position: fixed が設定され、スクロールしても上に残る",
-      "ロゴが左、ナビが右に横並びになっている（flex など方法は問わない）",
-      ".header-nav に、リンクを横に並べる・間隔をあける指定がある（flex と gap、margin など方法や数値は問わない）"
+      "Header.astro に .header-inner のCSSが貼られている",
+      "Header.astro に .header-nav のCSSが貼られている",
+      "CSSが目印にしているクラス名（header・header-inner・logo・header-nav）がHTMLにある"
     ],
     "targetTags": [
       "css"
@@ -215,7 +213,33 @@
       "position:\\s*(sticky|fixed)",
       "justify-content:\\s*space-between"
     ],
-    "answer": "// src/components/Header.astro（<style> を追加）\n<style>\n  .header { border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 10; }\n  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; }\n  .logo { font-family: var(--font-serif); font-size: 19px; font-weight: 600; }\n  .header-nav { display: flex; gap: 32px; }\n  .header-nav a { font-size: 14px; letter-spacing: 0.04em; color: var(--text-muted); }\n  .header-nav a:hover { color: var(--accent); }\n</style>"
+    "answer": "// src/components/Header.astro（<style> を追加）\n<style>\n  .header { border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 10; }\n  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; }\n  .logo { font-family: var(--font-serif); font-size: 19px; font-weight: 600; }\n  .header-nav { display: flex; gap: 32px; }\n  .header-nav a { font-size: 14px; letter-spacing: 0.04em; color: var(--text-muted); }\n  .header-nav a:hover { color: var(--accent); }\n</style>",
+    "paste": {
+      "from": "header-1",
+      "selectors": [
+        "header",
+        "header-inner",
+        "logo",
+        "header-nav"
+      ],
+      "htmlFiles": [
+        "src/components/Header.astro"
+      ],
+      "rules": [
+        {
+          "file": "src/components/Header.astro",
+          "sel": ".header-inner"
+        },
+        {
+          "file": "src/components/Header.astro",
+          "sel": ".header-nav"
+        }
+      ],
+      "styleFiles": [
+        "src/components/Header.astro"
+      ],
+      "tip": "この `<style>` は Header.astro の中だけに効きます。ほかの部品で同じ `.logo` という名前を使っても、ぶつかりません。"
+    }
   },
   {
     "id": "header-3",
@@ -293,16 +317,14 @@
   {
     "id": "hero-2",
     "phase": "hero",
-    "evalMode": "astro",
+    "evalMode": "paste",
     "previewPath": "/",
-    "title": "Heroの見た目を整える",
-    "concept": "さっき組み立てた Hero に、見た目を付けていきます。\n\n`.btn`・`.link-arrow`・`.inner` は `global.css`（最初に貼ったデザインシステム）に用意済みなので、ここでは Hero 専用の `.hero`・`.hero-inner`・`.stack-tag` などを、このファイルのスコープ付き `<style>` に書きます。共通の部品は使い回して、固有の見た目だけここで足す、という感覚です。\n\nCSSは、書き方に正解がひとつではありません。手順に出てくるプロパティや数値は一例なので、同じような見た目になっていれば、別の書き方や数値でもOKです。余白・色・大きさは自由に工夫してみてください。\n\n一つだけ先に触れておきます。`.hero-inner` に直接 `font-size` を指定すると、中の文章がぜんぶ一緒に大きくなってしまいます。見出しだけ大きくしたいなら `h1` に `font-size` を指定しましょう（`.stack-tag { color: ... }` のように、変えたい部分にだけ直接スタイルを当てる、という考え方です）。これは「大きな塊のままにせず、部分ごとに見た目や役割を持たせる」という、次の `hero-3` で習う**コンポーネント化**の考え方にもつながっています。コンポーネント化のくわしい話は次のセクションで教えるので、ここでは『当てたい場所にだけスタイルを当てる』感覚だけ覚えておけば十分です。\n\n**見た目づくりを飛ばしたいとき**\nCSSで配置や見た目を整えるところは、このチュートリアルの主役（Astro）ではありません。飛ばして先に進みたい人は、下の「答えを見る」を開いて「コピー」ボタンでCSSを写し、答えの見出し（`//` で始まる行）に書いてあるファイル・場所に貼り付けてください。ファイルが2つあるときは、ボタンも2つ出ます。コピペでも、そのまま合格になります。",
+    "title": "Heroの見た目を付ける（CSSは貼るだけ）",
+    "concept": "さっき組み立てた Hero に見た目を付けます。ここも**CSSは下のものを貼るだけでOK**です。\n\n**ポイント：共通の部品は `global.css`、Hero だけの見た目はこのファイルの `<style>`**。ボタンの `.btn`・`.btn-primary` や幅をそろえる `.inner` は、最初に貼った `global.css` にもう入っているので、ここでは書きません。Hero にしか使わない `.hero`・`.hero-inner`・`.stack-tag` などだけを、`index.astro` のスコープ付き `<style>` に書きます。共通のものは使い回し、固有の見た目だけ足す、という感覚です。\n\n**貼るCSS**（`src/pages/index.astro` のいちばん最後に貼ります（`<style>` も一緒にコピーされます））\n```\n<style>\n  .hero { padding: 160px 0 140px; text-align: center; }\n  .hero-inner { max-width: 720px; margin: 0 auto; }\n  .hero h1 { font-size: 48px; margin-bottom: 28px; }\n  .lead { color: var(--text-muted); font-size: 16px; line-height: 1.9; margin-bottom: 48px; }\n  .hero-cta { display: flex; gap: 24px; justify-content: center; align-items: center; margin-bottom: 64px; flex-wrap: wrap; }\n  .stack-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }\n  .stack-tag { font-size: 12px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; }\n\n  @media (max-width: 720px) {\n    .hero { padding: 112px 0 88px; }\n    .hero h1 { font-size: 34px; }\n  }\n</style>\n```\n\nこのCSSは、hero-1 で書いたクラス名（`hero`・`hero-inner`・`lead`・`hero-cta`・`stack-row`・`stack-tag`）を目印にして効きます。クラス名が1文字でも違うと、エラーは出ずに**その部分だけ見た目が変わりません**。提出すると、クラス名が合っているかをアプリが確かめます（AIは使わないので、すぐ結果が出ます）。",
     "steps": [
-      "`index.astro` の最後に `<style>` タグを追加します",
-      "Hero の中身を中央寄せにして、上下にたっぷり余白をとります（例: `text-align: center`・`padding`）",
-      "文章が横に広がりすぎないよう `.hero-inner` の幅をしぼって中央に置き、見出し `h1` を大きくします（例: `max-width`・`margin: 0 auto`・`font-size`）",
-      "2つのボタン（`.hero-cta`）を横に並べて中央にそろえます（例: `display: flex`・`gap`・`justify-content`）",
-      "スキルタグ（`.stack-row`）も横に並べ、`.stack-tag` を枠線つきの丸いタグにします（例: `border`・`border-radius`）"
+      "上の「コピー」ボタンでCSSをコピーします",
+      "`src/pages/index.astro` のいちばん最後に貼ります（`<style>` も一緒にコピーされます）。保存します",
+      "プレビューで「Hero の中身が中央にそろい、ボタンとスキルタグが横に並んでいる」ことを確かめたら、「提出する」を押します"
     ],
     "starter": {
       "files": {
@@ -311,10 +333,9 @@
       "newFiles": {}
     },
     "checkpoints": [
-      "<style> タグが index.astro にある",
-      "Hero の中身が中央寄せで、上下に余白がある（数値は問わない）",
-      ".hero-inner の幅がしぼられて中央に置かれている（方法は問わない）",
-      "ボタンとスキルタグがそれぞれ横に並んでいる（flex など方法は問わない）"
+      "index.astro に .hero-inner のCSSが貼られている",
+      "index.astro に .stack-tag のCSSが貼られている",
+      "CSSが目印にしているクラス名（hero・hero-inner・lead・hero-cta・stack-row・stack-tag）がHTMLにある"
     ],
     "targetTags": [
       "css"
@@ -324,7 +345,35 @@
       "max-width:\\s*\\d+",
       "border-radius:\\s*\\d+"
     ],
-    "answer": "// src/pages/index.astro（Hero のスタイルを <style> に追加）\n<style>\n  .hero { padding: 160px 0 140px; text-align: center; }\n  .hero-inner { max-width: 720px; margin: 0 auto; }\n  .hero h1 { font-size: 48px; margin-bottom: 28px; }\n  .lead { color: var(--text-muted); font-size: 16px; line-height: 1.9; margin-bottom: 48px; }\n  .hero-cta { display: flex; gap: 24px; justify-content: center; align-items: center; margin-bottom: 64px; flex-wrap: wrap; }\n  .stack-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }\n  .stack-tag { font-size: 12px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; }\n\n  @media (max-width: 720px) {\n    .hero { padding: 112px 0 88px; }\n    .hero h1 { font-size: 34px; }\n  }\n</style>"
+    "answer": "// src/pages/index.astro（Hero のスタイルを <style> に追加）\n<style>\n  .hero { padding: 160px 0 140px; text-align: center; }\n  .hero-inner { max-width: 720px; margin: 0 auto; }\n  .hero h1 { font-size: 48px; margin-bottom: 28px; }\n  .lead { color: var(--text-muted); font-size: 16px; line-height: 1.9; margin-bottom: 48px; }\n  .hero-cta { display: flex; gap: 24px; justify-content: center; align-items: center; margin-bottom: 64px; flex-wrap: wrap; }\n  .stack-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }\n  .stack-tag { font-size: 12px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; }\n\n  @media (max-width: 720px) {\n    .hero { padding: 112px 0 88px; }\n    .hero h1 { font-size: 34px; }\n  }\n</style>",
+    "paste": {
+      "from": "hero-1",
+      "selectors": [
+        "hero",
+        "hero-inner",
+        "lead",
+        "hero-cta",
+        "stack-row",
+        "stack-tag"
+      ],
+      "htmlFiles": [
+        "src/pages/index.astro"
+      ],
+      "rules": [
+        {
+          "file": "src/pages/index.astro",
+          "sel": ".hero-inner"
+        },
+        {
+          "file": "src/pages/index.astro",
+          "sel": ".stack-tag"
+        }
+      ],
+      "styleFiles": [
+        "src/pages/index.astro"
+      ],
+      "tip": "`.btn` は `global.css` にあるので、どのページのボタンにも効きます。`.hero` はこのページの `<style>` にあるので、このページだけに効きます。"
+    }
   },
   {
     "id": "hero-3",
@@ -444,15 +493,15 @@
   {
     "id": "works-2",
     "phase": "works",
-    "evalMode": "astro",
+    "evalMode": "paste",
     "previewPath": "/",
-    "title": "作品一覧の見た目を整える",
-    "concept": "並べたカードを、きれいな格子状（グリッド）に整えます。\n\nおすすめは CSS Grid。たとえば `grid-template-columns: repeat(3, minmax(0, 1fr))` と書くと、均等な3列になります。サムネは `aspect-ratio` で縦横比を固定しておくと、中身が変わっても形が崩れません。\n\nCSSは、書き方に正解がひとつではありません。手順に出てくるプロパティや数値は一例なので、同じような見た目になっていれば、別の書き方や数値でもOKです。余白・色・大きさは自由に工夫してみてください。\n\n**どこに書くか：global.css と <style> の使い分け**\n`.section`（セクションの上下の余白）・`.section-head`（見出しの並び）・`.works-grid`（カードの並べ方）は、このあと作る作品一覧ページでも使います。`<style>` はそのファイルの中だけに効くので、ここに書くと別のページでは効きません。どのページでも使う形は `global.css` に、このページのカードだけの見た目は `<style>` に、と分けておきます。\n\n**見た目づくりを飛ばしたいとき**\nCSSで配置や見た目を整えるところは、このチュートリアルの主役（Astro）ではありません。飛ばして先に進みたい人は、下の「答えを見る」を開いて「コピー」ボタンでCSSを写し、答えの見出し（`//` で始まる行）に書いてあるファイル・場所に貼り付けてください。ファイルが2つあるときは、ボタンも2つ出ます。コピペでも、そのまま合格になります。",
+    "title": "作品一覧の見た目を付ける（CSSは貼るだけ）",
+    "concept": "並べたカードを、格子状（グリッド）に整えます。**CSSは下の2つを貼るだけでOK**です。ここでは「2つのファイルに分けて貼る」のがポイントです。\n\n**どこに書くか：`global.css` と `<style>` の使い分け**\n`.section`（セクションの上下の余白）・`.section-head`（見出しの並び）・`.works-grid`（カードの並べ方）は、このあと作る作品一覧ページ（`/works`）でも使います。`<style>` はそのファイルの中だけに効くので、ここに書くと別のページでは効きません。だから**どのページでも使う形は `global.css`**、**このページのカードだけの見た目は `index.astro` の `<style>`** に分けます。\n\n**貼るCSS 1：global.css**（`src/styles/global.css` のいちばん最後に貼ります）\n```\n.section { padding: 140px 0; }\n.section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; gap: 24px; flex-wrap: wrap; }\n.section-head h2 { font-size: 32px; }\n.works-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }\n\n@media (max-width: 720px) {\n  .section { padding: 96px 0; }\n  .works-grid { grid-template-columns: 1fr; }\n}\n```\n\n**貼るCSS 2：index.astro**（`src/pages/index.astro` の `<style>` の中（`</style>` のすぐ上）に貼ります）\n```\n.work-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }\n.work-thumb { aspect-ratio: 4 / 3; background: var(--accent-soft); overflow: hidden; }\n.work-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }\n.work-body { padding: 28px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }\n.work-body h3 { font-size: 18px; }\n.work-body p { color: var(--text-muted); font-size: 14px; line-height: 1.7; }\n.work-tags { display: flex; gap: 8px; flex-wrap: wrap; }\n.work-tags span { font-size: 11px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; }\n```\n\nこのCSSは、works-1 で書いたクラス名（`section`・`section-head`・`works-grid`・`work-card`・`work-thumb`・`work-body`・`work-tags`）を目印にして効きます。クラス名が1文字でも違うと、エラーは出ずに**その部分だけ見た目が変わりません**。提出すると、クラス名が合っているかをアプリが確かめます（AIは使わないので、すぐ結果が出ます）。",
     "steps": [
-      "どのページでも使うセクションの形（`.section`・`.section-head`・`.works-grid`）は、`src/styles/global.css` の最後に書き足します。作品カードの見た目（`.work-card` など）は、`index.astro` の `<style>` に書きます",
-      "`.works-grid` でカードを横に3列（目安）に並べ、カードどうしにすきまをあけます（例: `display: grid`・`grid-template-columns`・`gap`。flex でもOK）",
-      "`.work-card` を枠線つきのカードにし、角を少し丸めます（例: `border`・`border-radius`・`overflow: hidden`）",
-      "`.work-thumb` の縦横比をそろえ、中の画像がきれいに収まるようにします（例: `object-fit: cover`）。`.work-body` に内側の余白をとります。`.work-tags span` は丸タグにします"
+      "上の「コピー」ボタンでCSSをコピーします（2つあります）",
+      "1つ目は `src/styles/global.css` のいちばん最後に貼ります。保存します",
+      "2つ目は `src/pages/index.astro` の `<style>` の中（`</style>` のすぐ上）に貼ります。保存します",
+      "プレビューで「カードが横に3列に並び、枠線つきのカードになっている」ことを確かめたら、「提出する」を押します"
     ],
     "starter": {
       "files": {
@@ -462,11 +511,10 @@
       "newFiles": {}
     },
     "checkpoints": [
-      "カードが横に複数列で並んでいる（grid でも flex でもよい・列数や数値は問わない）",
-      "カードに枠線か背景があり、カードとして区切られて見える",
-      ".work-thumb の大きさ（縦横比や高さ）がそろっている",
-      "カードの中身に内側の余白がある",
-      ".section・.section-head・.works-grid は global.css に書かれている（あとで作る作品一覧ページでも使うため）"
+      "global.css に .works-grid のCSSが貼られている",
+      "global.css に .section-head のCSSが貼られている",
+      "index.astro に .work-card のCSSが貼られている",
+      "CSSが目印にしているクラス名（section・section-head・works-grid・work-card・work-thumb・work-body・work-tags）がHTMLにある"
     ],
     "targetTags": [
       "css"
@@ -475,7 +523,40 @@
       "grid-template-columns",
       "aspect-ratio"
     ],
-    "answer": "// src/styles/global.css の最後に追加（どのページでも使う、セクションと並べ方の形）\n.section { padding: 140px 0; }\n.section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; gap: 24px; flex-wrap: wrap; }\n.section-head h2 { font-size: 32px; }\n.works-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }\n\n@media (max-width: 720px) {\n  .section { padding: 96px 0; }\n  .works-grid { grid-template-columns: 1fr; }\n}\n\n// src/pages/index.astro の <style> に追加（作品カードの見た目）\n.work-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }\n.work-thumb { aspect-ratio: 4 / 3; background: var(--accent-soft); overflow: hidden; }\n.work-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }\n.work-body { padding: 28px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }\n.work-body h3 { font-size: 18px; }\n.work-body p { color: var(--text-muted); font-size: 14px; line-height: 1.7; }\n.work-tags { display: flex; gap: 8px; flex-wrap: wrap; }\n.work-tags span { font-size: 11px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; }"
+    "answer": "// src/styles/global.css の最後に追加（どのページでも使う、セクションと並べ方の形）\n.section { padding: 140px 0; }\n.section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; gap: 24px; flex-wrap: wrap; }\n.section-head h2 { font-size: 32px; }\n.works-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }\n\n@media (max-width: 720px) {\n  .section { padding: 96px 0; }\n  .works-grid { grid-template-columns: 1fr; }\n}\n\n// src/pages/index.astro の <style> に追加（作品カードの見た目）\n.work-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }\n.work-thumb { aspect-ratio: 4 / 3; background: var(--accent-soft); overflow: hidden; }\n.work-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }\n.work-body { padding: 28px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }\n.work-body h3 { font-size: 18px; }\n.work-body p { color: var(--text-muted); font-size: 14px; line-height: 1.7; }\n.work-tags { display: flex; gap: 8px; flex-wrap: wrap; }\n.work-tags span { font-size: 11px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; }",
+    "paste": {
+      "from": "works-1",
+      "selectors": [
+        "section",
+        "section-head",
+        "works-grid",
+        "work-card",
+        "work-thumb",
+        "work-body",
+        "work-tags"
+      ],
+      "htmlFiles": [
+        "src/pages/index.astro"
+      ],
+      "rules": [
+        {
+          "file": "src/styles/global.css",
+          "sel": ".works-grid"
+        },
+        {
+          "file": "src/styles/global.css",
+          "sel": ".section-head"
+        },
+        {
+          "file": "src/pages/index.astro",
+          "sel": ".work-card"
+        }
+      ],
+      "styleFiles": [
+        "src/pages/index.astro"
+      ],
+      "tip": "`.works-grid` を `global.css` に置いたので、あとで作る作品一覧ページでも、何も書き足さずに同じ並べ方が使えます。"
+    }
   },
   {
     "id": "works-3",
@@ -555,14 +636,14 @@
   {
     "id": "rest-2",
     "phase": "rest",
-    "evalMode": "astro",
+    "evalMode": "paste",
     "previewPath": "/",
-    "title": "残りのセクションの見た目を整える",
-    "concept": "追加した3つのセクションに、見た目を付けていきます。\n\n`.copy-section` は `var(--accent-soft)` の色帯に、About は `.about-inner` で2カラムに、History は、日付・見出し・説明が縦に並ぶ年表にします（項目の前に小さな点を付けます）。\n\nAbout と History は、どちらも背景色の無い `.section` です。こういうセクションが続くと、上のセクションの下の余白と、下のセクションの上の余白が足し算になって、間が空きすぎてしまいます。そこで `.section + .section`（`.section` のすぐ後ろに続く `.section`）の上の余白を0にします。`+` は「すぐ後ろに続く」という意味の書き方です。ここも、共通の部品を使いながら固有の見た目を足していく流れです。\n\nCSSは、書き方に正解がひとつではありません。手順に出てくるプロパティや数値は一例なので、同じような見た目になっていれば、別の書き方や数値でもOKです。余白・色・大きさは自由に工夫してみてください。\n\n**見た目づくりを飛ばしたいとき**\nCSSで配置や見た目を整えるところは、このチュートリアルの主役（Astro）ではありません。飛ばして先に進みたい人は、下の「答えを見る」を開いて「コピー」ボタンでCSSを写し、答えの見出し（`//` で始まる行）に書いてあるファイル・場所に貼り付けてください。ファイルが2つあるときは、ボタンも2つ出ます。コピペでも、そのまま合格になります。",
+    "title": "残りのセクションの見た目を付ける（CSSは貼るだけ）",
+    "concept": "追加した3つのセクション（コピーの帯・About・History）に見た目を付けます。**CSSは下のものを貼るだけでOK**です。\n\nどれもこのページにしか出てこないので、`index.astro` の `<style>` に書きます（ほかのページでも使う形なら `global.css` でした）。\n\n最後の `.section + .section` は「`.section` のすぐ後ろに続く `.section`」という意味の書き方です。About と History のように同じ背景のセクションが続くと、上下の余白が足し算になって間が空きすぎるので、2つ目の上の余白を0にしています。\n\n**貼るCSS**（`src/pages/index.astro` の `<style>` の中（`</style>` のすぐ上）に貼ります）\n```\n.copy-section { padding: 120px 0; background: var(--accent-soft); }\n.copy-inner { max-width: 600px; margin: 0 auto; text-align: center; }\n.copy-inner h2 { font-size: 28px; line-height: 1.6; }\n\n.about-inner { display: flex; gap: 64px; align-items: center; justify-content: center; margin-bottom: 96px; }\n.about-portrait { width: 160px; height: 160px; flex-shrink: 0; border-radius: 8px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; color: var(--accent); }\n.about-inner h2 { font-size: 28px; margin: 8px 0 12px; }\n.about-bio { color: var(--text-muted); font-size: 15px; line-height: 1.9; max-width: 520px; }\n.skills-row { display: flex; gap: 12px; flex-wrap: wrap; }\n.skill-pill { font-size: 14px; border: 1px solid var(--border); border-radius: 999px; padding: 9px 18px; }\n\n.timeline { padding-left: 28px; display: flex; flex-direction: column; gap: 48px; max-width: 640px; }\n.timeline-item { position: relative; }\n.timeline-item::before { content: ''; position: absolute; left: -26px; top: 7px; width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }\n.timeline-date { font-size: 12px; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; }\n.timeline-item h3 { font-size: 18px; margin: 4px 0 6px; }\n.timeline-item p { color: var(--text-muted); font-size: 14px; line-height: 1.8; }\n\n/* 同じ背景のセクションが続くときは、下のセクションの上の余白を0にして、間が空きすぎないようにする */\n.section + .section { padding-top: 0; }\n\n@media (max-width: 720px) {\n  .about-inner { flex-direction: column; text-align: center; }\n}\n```\n\nこのCSSは、rest-1 で書いたクラス名（`copy-section`・`copy-inner`・`about-inner`・`about-portrait`・`about-bio`・`skills-row`・`skill-pill`・`timeline`・`timeline-item`・`timeline-date`）を目印にして効きます。クラス名が1文字でも違うと、エラーは出ずに**その部分だけ見た目が変わりません**。提出すると、クラス名が合っているかをアプリが確かめます（AIは使わないので、すぐ結果が出ます）。",
     "steps": [
-      "`.copy-section` に背景色の帯を付けて上下に余白をとり、中の文章を中央寄せにします（例: `background: var(--accent-soft)`・`padding`）",
-      "About の `.about-inner` を、写真と文章の横並び（2カラム）にします。`.skill-pill` は丸タグにします（例: `display: flex`・`gap`）",
-      "History の `.timeline-item` を縦に並べ、項目の前に小さな点を付けます（例: `::before` と `position: absolute`）"
+      "上の「コピー」ボタンでCSSをコピーします",
+      "`src/pages/index.astro` の `<style>` の中（`</style>` のすぐ上）に貼ります。保存します",
+      "プレビューで「コピーの帯に色が付き、About が横2列、History が点の付いた年表になっている」ことを確かめたら、「提出する」を押します"
     ],
     "starter": {
       "files": {
@@ -571,9 +652,9 @@
       "newFiles": {}
     },
     "checkpoints": [
-      ".copy-section に背景色が付いて、帯のように見える（色は問わない）",
-      "About が2カラム（横並び）になっている（flex・grid など方法は問わない）",
-      "History が、点の付いた日付・見出し・説明が縦に並ぶ年表になっている（点の付け方・数値は問わない）"
+      "index.astro に .about-inner のCSSが貼られている",
+      "index.astro に .timeline-item のCSSが貼られている",
+      "CSSが目印にしているクラス名（copy-section・copy-inner・about-inner・about-portrait・about-bio・skills-row・skill-pill・timeline・timeline-item・timeline-date）がHTMLにある"
     ],
     "targetTags": [
       "css"
@@ -581,7 +662,39 @@
     "answerPatterns": [
       "background:\\s*var\\(--accent-soft\\)"
     ],
-    "answer": "// src/pages/index.astro の <style> に追加\n.copy-section { padding: 120px 0; background: var(--accent-soft); }\n.copy-inner { max-width: 600px; margin: 0 auto; text-align: center; }\n.copy-inner h2 { font-size: 28px; line-height: 1.6; }\n\n.about-inner { display: flex; gap: 64px; align-items: center; justify-content: center; margin-bottom: 96px; }\n.about-portrait { width: 160px; height: 160px; flex-shrink: 0; border-radius: 8px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; color: var(--accent); }\n.about-inner h2 { font-size: 28px; margin: 8px 0 12px; }\n.about-bio { color: var(--text-muted); font-size: 15px; line-height: 1.9; max-width: 520px; }\n.skills-row { display: flex; gap: 12px; flex-wrap: wrap; }\n.skill-pill { font-size: 14px; border: 1px solid var(--border); border-radius: 999px; padding: 9px 18px; }\n\n.timeline { padding-left: 28px; display: flex; flex-direction: column; gap: 48px; max-width: 640px; }\n.timeline-item { position: relative; }\n.timeline-item::before { content: ''; position: absolute; left: -26px; top: 7px; width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }\n.timeline-date { font-size: 12px; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; }\n.timeline-item h3 { font-size: 18px; margin: 4px 0 6px; }\n.timeline-item p { color: var(--text-muted); font-size: 14px; line-height: 1.8; }\n\n/* 同じ背景のセクションが続くときは、下のセクションの上の余白を0にして、間が空きすぎないようにする */\n.section + .section { padding-top: 0; }\n\n@media (max-width: 720px) {\n  .about-inner { flex-direction: column; text-align: center; }\n}"
+    "answer": "// src/pages/index.astro の <style> に追加\n.copy-section { padding: 120px 0; background: var(--accent-soft); }\n.copy-inner { max-width: 600px; margin: 0 auto; text-align: center; }\n.copy-inner h2 { font-size: 28px; line-height: 1.6; }\n\n.about-inner { display: flex; gap: 64px; align-items: center; justify-content: center; margin-bottom: 96px; }\n.about-portrait { width: 160px; height: 160px; flex-shrink: 0; border-radius: 8px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; color: var(--accent); }\n.about-inner h2 { font-size: 28px; margin: 8px 0 12px; }\n.about-bio { color: var(--text-muted); font-size: 15px; line-height: 1.9; max-width: 520px; }\n.skills-row { display: flex; gap: 12px; flex-wrap: wrap; }\n.skill-pill { font-size: 14px; border: 1px solid var(--border); border-radius: 999px; padding: 9px 18px; }\n\n.timeline { padding-left: 28px; display: flex; flex-direction: column; gap: 48px; max-width: 640px; }\n.timeline-item { position: relative; }\n.timeline-item::before { content: ''; position: absolute; left: -26px; top: 7px; width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }\n.timeline-date { font-size: 12px; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; }\n.timeline-item h3 { font-size: 18px; margin: 4px 0 6px; }\n.timeline-item p { color: var(--text-muted); font-size: 14px; line-height: 1.8; }\n\n/* 同じ背景のセクションが続くときは、下のセクションの上の余白を0にして、間が空きすぎないようにする */\n.section + .section { padding-top: 0; }\n\n@media (max-width: 720px) {\n  .about-inner { flex-direction: column; text-align: center; }\n}",
+    "paste": {
+      "from": "rest-1",
+      "selectors": [
+        "copy-section",
+        "copy-inner",
+        "about-inner",
+        "about-portrait",
+        "about-bio",
+        "skills-row",
+        "skill-pill",
+        "timeline",
+        "timeline-item",
+        "timeline-date"
+      ],
+      "htmlFiles": [
+        "src/pages/index.astro"
+      ],
+      "rules": [
+        {
+          "file": "src/pages/index.astro",
+          "sel": ".about-inner"
+        },
+        {
+          "file": "src/pages/index.astro",
+          "sel": ".timeline-item"
+        }
+      ],
+      "styleFiles": [
+        "src/pages/index.astro"
+      ],
+      "tip": "同じ `.section` でも、組み合わせ方（`.section + .section`）で効く場所をしぼれます。"
+    }
   },
   {
     "id": "rest-3",
