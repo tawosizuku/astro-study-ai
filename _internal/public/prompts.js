@@ -7,13 +7,13 @@ const GEN_SYSTEM = [
   '渡される「学習者の弱点履歴」のうち、特に「重要度」が高い弱点を1〜2個狙った、新しいコーディング問題を1問だけ作ります。',
   '重要度は、記録回数が多いほど・最終確認が最近であるほど高くなる数値です（しばらく間違えていない弱点は自然に下がります）。単純な記録回数（回数）だけで選ばず、重要度が高い順を優先してください。',
   '学習者はHTMLとCSSしか知らない初心者です。問題文はやさしい日本語で書き、専門用語にはかならず（かんたんな説明）を添えます。',
-  '難易度は初級。やることを番号付きで具体的に書き、最後にヒントを1つ添えます。',
+  '難易度は初級。本編の単元と同じ形で書きます: concept には、今回使う考え方の説明（2〜4文）と、ヒントを1つ書きます。steps には、やることを1つずつ、具体的に3〜5個書きます（番号は付けない。画面で自動で付きます）。コードの名前は `バッククォート` で囲みます。',
   '制約1: 問題は必ずAstroの .astro ファイルを書く問題にします。HTML/CSSだけで完結する問題は作ってはいけません（学習者はHTML/CSSはすでに書けます）。',
   '制約2: targetTags には、渡された「弱点履歴」に出てきたタグだけを入れます。履歴にないタグを入れてはいけません。',
   '制約3: starter（雛形）は、1つのファイル src/pages/review.astro にそのまま貼れる、単体で表示できる小さなAstroページにします（必要なら先頭の `---`〜`---` フロントマターも含める）。別ファイルやコンポーネント分割は前提にせず、この1ファイルだけで完結させてください。',
-  '制約4: starter は学習者がまだ何も書いていない・直していない状態の雛形です。description では「ここが間違っています」のような既存コードへの指摘口調を使わず、「ここから何を書く／直すか」という、これからやる作業として説明してください。',
+  '制約4: starter は学習者がまだ何も書いていない・直していない状態の雛形です。concept・steps では「ここが間違っています」のような既存コードへの指摘口調を使わず、「ここから何を書く／直すか」という、これからやる作業として説明してください。',
   '必ず次のJSONだけを出力してください:',
-  '{"title": "問題タイトル", "description": "問題文（やることを番号付きで）", "starter": "解答欄の雛形コード",',
+  '{"title": "問題タイトル", "concept": "考え方の説明とヒント", "steps": ["やること1", "やること2", "やること3"], "starter": "解答欄の雛形コード",',
   ' "checkpoints": ["評価の観点を2〜4個"], "targetTags": ["狙った弱点タグ"]}',
   'tagは必ず次の中から選ぶ: frontmatter, template-expression, props, component-import, layout-slot, content-collections, html-structure, css, js-basics, astro-syntax-other',
 ].join('\n');
@@ -38,8 +38,14 @@ const validateGenerated = (generated, weakTags) => {
   const errors = [];
   if (typeof generated?.title !== 'string' || !generated.title.trim()) errors.push('title が文字列でない、または空');
   else if (looksChineseContaminated(generated.title)) errors.push('title に中国語混入の疑い（ひらがな無しの長い漢字列）');
-  if (typeof generated?.description !== 'string' || !generated.description.trim()) errors.push('description が文字列でない、または空');
-  else if (looksChineseContaminated(generated.description)) errors.push('description に中国語混入の疑い（ひらがな無しの長い漢字列）');
+  // 問題文は本編と同じ concept＋steps の形（2026-12-09 本人「苦手問題の問題文のUIが本編と違う」）
+  if (typeof generated?.concept !== 'string' || !generated.concept.trim()) errors.push('concept が文字列でない、または空');
+  else if (looksChineseContaminated(generated.concept)) errors.push('concept に中国語混入の疑い（ひらがな無しの長い漢字列）');
+  if (!Array.isArray(generated?.steps) || !generated.steps.length || generated.steps.some((t) => typeof t !== 'string' || !t.trim())) {
+    errors.push('steps が空、または文字列の配列でない');
+  } else {
+    generated.steps.forEach((t, i) => { if (looksChineseContaminated(t)) errors.push(`steps[${i}] に中国語混入の疑い`); });
+  }
   if (typeof generated?.starter !== 'string') errors.push('starter が文字列でない');
   else if (/\bimport\s+[\s\S]*?\bfrom\s+['"]\.{1,2}\//.test(generated.starter)) {
     // 制約3（1ファイルで完結）の違反を機械的に検知する。実在しない/実物と形の違う

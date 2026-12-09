@@ -75,6 +75,8 @@
       <h2 id="result-heading" class="card-label card-label--accent">AI先生から</h2>
       <div class="scroll-area">
         <div id="verdict" class="verdict" hidden></div>
+        <!-- 同じ問題で3回続けて不合格のとき「ヒントを見る」を出す（study.js renderRescue） -->
+        <div id="rescue" class="rescue" hidden></div>
         <div id="result-empty" class="empty-note">提出すると、ここに「よかったところ」「ヒント」が届きます。</div>
         <dl id="result-sections" class="result-sections" hidden>
           <div class="result-sec sec-good"><dt>よかったところ</dt><dd id="res-good"></dd></div>
