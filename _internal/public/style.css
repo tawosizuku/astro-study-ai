@@ -234,6 +234,15 @@ button, select, input, textarea { font-family: inherit; }
   flex-shrink: 0;
   margin-top: 3px;
 }
+.problem-steps li.step-group {
+  counter-increment: none;
+  counter-set: step 0;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.problem-steps li.step-group:first-child { margin-top: 0; }
+.problem-steps li.step-group::before { content: none; }
+
 .problem-desc { font-size: 14px; color: var(--ink); white-space: pre-wrap; }
 
 /* 問題生成中（復習問題・展示の苦手問題をAIが作っている間）は、画面全体をこれで覆う。

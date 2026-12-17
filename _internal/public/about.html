@@ -87,18 +87,16 @@
 <main class="page">
   <section class="hero hero-slim">
     <h1 class="hero-title">はじめに</h1>
-    <p class="hero-sub">これから何を作るのか、Astro（アストロ）とは何かを、先にかんたんに紹介します。3分ほどで読めます。</p>
   </section>
 
   <section class="ab-sec">
     <h2>これから作るもの</h2>
-    <p>このアプリでは、<strong>下のデザインのポートフォリオサイト</strong>（自分の作品や経歴を紹介するサイト）を、自分の手で1から作ります。</p>
+    <p>このアプリでは、<strong>下のデザインのポートフォリオサイト</strong>を作ります。</p>
     <div class="ab-preview" id="ab-preview">
       <iframe src="reference/index.html" title="完成イメージ" tabindex="-1" loading="lazy"></iframe>
     </div>
-    <p>いきなり全部は作りません。ページの骨組み → ヘッダー → トップの見出し → 作品一覧…と、<strong>1つずつ部品を足していく</strong>うちに、この形になります。問題を解いている画面でも「完成イメージ」でいつでも見比べられます。</p>
     <div class="ab-actions">
-      <a class="btn btn-ghost btn-sm" href="reference/index.html" target="_blank" rel="noopener">完成イメージを大きく開く</a>
+      <a class="btn btn-ghost btn-sm" href="reference/index.html" target="_blank" rel="noopener">完成イメージを開く</a>
     </div>
   </section>
 
@@ -107,31 +105,29 @@
     <p>Astro は、<strong>Webサイトを作るための道具</strong>（フレームワーク＝作るときの決まりと便利な機能のセット）です。HTML と CSS が書ければ始められます。</p>
     <ul class="ab-points">
       <li><strong>部品に分けて組み立てる</strong>：ヘッダーやボタンを1回「部品」（コンポーネント）として作れば、どのページでも使い回せます。直すときも1か所だけで済みます。</li>
-      <li><strong>.astro ファイルは「HTML ＋ ちょっとだけ JavaScript」</strong>：ファイルの先頭の <code>---</code> と <code>---</code> のあいだに、値や読み込む部品を書きます。その下は、ほぼいつもの HTML です。</li>
+      <li><strong>HTML・CSS・JavaScript を、1つのファイルにまとめて書ける</strong>：先頭の <code>---</code> と <code>---</code> のあいだに JavaScript（値や読み込む部品）、その下に HTML、最後の <code>&lt;style&gt;</code> に CSS を書きます。部品ごとに、必要なものを1つのファイルにまとめておけます。</li>
       <li><strong>できあがりは普通の HTML</strong>：見る人のブラウザには、ふつうの HTML と CSS が届きます。だから表示が速いのも特長です。</li>
     </ul>
     <div class="ab-code">---
 const name = 'わたし';
 ---
-&lt;h1&gt;{name} のポートフォリオ&lt;/h1&gt;</div>
-    <p>上のように書くと、<code>{name}</code> のところに「わたし」が入って表示されます。こうした書き方を、問題を解きながら少しずつ覚えていきます。</p>
+&lt;h1&gt;{name} のポートフォリオ&lt;/h1&gt;
+
+&lt;style&gt;
+  h1 { color: navy; }
+&lt;/style&gt;</div>
+    <p>上のように書くと、<code>{name}</code> のところに「わたし」が入った見出しが、紺色で表示されます。<code>&lt;style&gt;</code> に書いた CSS は、このファイルの中だけに効きます。こうした書き方を、問題を解きながら少しずつ覚えていきます。</p>
   </section>
 
   <section class="ab-sec">
     <h2>苦手に合わせて、AIが問題を作ります</h2>
-    <p>ふつうのAIは、聞いたらその場で答えて終わりです。このアプリは、<strong>あなたが間違えたところを覚えておいて、あとでその苦手だけを練習する問題をAIが新しく作ります</strong>。</p>
+    <p>このアプリは、<strong>あなたが間違えたところを覚えておいて、あとでその苦手だけを練習する問題をAIが新しく作ります</strong>。</p>
     <ol class="ab-flow">
-      <li><span class="ab-flow__num">1</span><span><strong>間違える</strong><br />提出してうまくいかなかったところを、AI先生が見つけます。</span></li>
-      <li><span class="ab-flow__num">2</span><span><strong>苦手ノートに記録</strong><br />「部品の読み込み（import）」のように、つまずいた中身が残ります。</span></li>
-      <li><span class="ab-flow__num">3</span><span><strong>AIが練習問題を作る</strong><br />記録した苦手に合わせて、毎回ちがう問題をその場で作ります。</span></li>
-      <li><span class="ab-flow__num">4</span><span><strong>合格すると苦手が消える</strong><br />解けたら苦手ノートから減っていきます。</span></li>
+      <li><span class="ab-flow__num">1</span><span><strong>間違える</strong></span></li>
+      <li><span class="ab-flow__num">2</span><span><strong>苦手ノートに記録</strong></span></li>
+      <li><span class="ab-flow__num">3</span><span><strong>AIが練習問題を作る</strong></span></li>
+      <li><span class="ab-flow__num">4</span><span><strong>合格すると苦手が消える</strong></span></li>
     </ol>
-    <p>練習問題は、次のどこからでも始められます。</p>
-    <ul class="ab-points">
-      <li>上のナビの <strong>「苦手ノート」</strong>（苦手があると赤い数字が付きます）の「練習する →」</li>
-      <li>問題に合格したあと、苦手が残っていれば出る <strong>「苦手を練習する」</strong>ボタン</li>
-      <li>「学習の道のり」とホームの上に出る <strong>「苦手が ○ 件あります」</strong>の帯</li>
-    </ul>
   </section>
 
   <section class="ab-sec">

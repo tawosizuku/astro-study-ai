@@ -83,6 +83,34 @@ const spawnSpec = (cmd, args) => (process.platform === 'win32'
   ? [[cmd, ...args].map((a) => `"${a}"`).join(' '), [], true]
   : [cmd, args, false]);
 
+// エディターを開いたついでに、Astro の公式拡張（.astro に色が付き、書き間違いも教えてくれる）を入れる。
+// 以前は「右下の『インストール』を押してください」と案内していたが、押してもらう手間をなくした（2026-12-17）。
+// --install-extension は入っていれば何もしないので毎回呼んでよい。code/cursor コマンドが PATH に無い Mac が
+// 多いため、アプリの中にある CLI を先に探す。失敗しても開くこと自体には影響させない（拡張なしでも学べる）
+const ASTRO_EXTENSION_ID = 'astro-build.astro-vscode';
+const installAstroExtension = (isCursor) => {
+  const cliName = isCursor ? 'cursor' : 'code';
+  const candidates = [];
+  if (process.platform === 'darwin') {
+    const appName = isCursor ? 'Cursor.app' : 'Visual Studio Code.app';
+    for (const base of ['/Applications', path.join(require('os').homedir(), 'Applications')]) {
+      const cli = path.join(base, appName, 'Contents', 'Resources', 'app', 'bin', cliName);
+      if (fs.existsSync(cli)) candidates.push(cli);
+    }
+  }
+  candidates.push(cliName);
+  const tryNext = (i) => {
+    if (i >= candidates.length) { console.warn('Astro 拡張を自動で入れられませんでした（エディターの CLI が見つからない）'); return; }
+    try {
+      const [cmd, args, shell] = spawnSpec(candidates[i], ['--install-extension', ASTRO_EXTENSION_ID]);
+      const child = require('child_process').spawn(cmd, args, { shell, windowsHide: true, stdio: 'ignore' });
+      child.on('error', () => tryNext(i + 1));
+      child.on('exit', (code) => { if (code !== 0) tryNext(i + 1); });
+    } catch { tryNext(i + 1); }
+  };
+  tryNext(0);
+};
+
 // こちらから起動した astro dev。二重起動を防ぎ、終了を検知するために持っておく
 let previewProc = null;
 let previewPort = null;
@@ -249,13 +277,18 @@ const recordResult = (memory, { problemId, problemTitle, passed, weaknesses, tar
   // 問題IDの無い古い履歴は、タイトルで見分ける
   const failedBefore = (memory.history || []).some((h) => !h.passed
     && (h.problemId ? h.problemId === problemId : h.problemTitle === (problemTitle || '(無題)')));
-  if (passed && !failedBefore) {
+  const isPractice = !!problemId && problemId.startsWith('gen-');
+  // ただし苦手ノートの練習問題（gen-*）は、不合格のあとでも合格すれば苦手を消す（2026-12-17 本人）。
+  // 練習問題は苦手を直すためのものなので、ヒントを見て直せたならそれで克服とする。本編の単元は上の決まりのまま
+  if (passed && (!failedBefore || isPractice)) {
     const flagged = new Set((weaknesses || []).map((w) => w.tag));
     (targetTags || []).forEach((tag) => {
       if (flagged.has(tag)) return;
       const w = memory.weaknesses[tag];
       if (!w) return;
-      w.count -= 1;
+      // 苦手ノートの練習問題（gen-*）に一度で合格したら、その苦手は回数に関係なく消す（2026-12-16）。
+      // 本編の単元で一度で合格したときは、これまで通り1つずつ減らす
+      w.count = isPractice ? 0 : w.count - 1;
       recovered.push(tag);
       if (w.count <= 0) delete memory.weaknesses[tag];
     });
@@ -733,7 +766,11 @@ const handleApi = async (req, res, url) => {
     let last = '';
     for (const a of attempts) {
       const r = await tryOpen(a);
-      if (r.ok) { sendJson(res, 200, { ok: true, opened: a.cmd }); return; }
+      if (r.ok) {
+        installAstroExtension(isCursor);
+        sendJson(res, 200, { ok: true, opened: a.cmd });
+        return;
+      }
       last = r.msg;
     }
     sendJson(res, 500, {

@@ -53,7 +53,6 @@ files['src/styles/global.css'] = block('base-2', 'src/styles/global.css') + '\n'
 files['src/layouts/BaseLayout.astro'] = block('rest-3', 'src/layouts/BaseLayout.astro');
 files['src/components/Header.astro'] = block('header-3', 'src/components/Header.astro');
 files['src/components/Btn.astro'] = block('button-1', 'src/components/Btn.astro');
-files['src/components/Hero.astro'] = block('button-1', 'src/components/Hero.astro');
 files['src/components/Card.astro'] = block('works-3', 'src/components/Card.astro');
 files['src/components/Footer.astro'] = block('rest-3', 'src/components/Footer.astro');
 for (const f of ['src/content/config.ts', 'src/content/works/project-01.md', 'src/content/works/project-02.md', 'src/content/works/project-03.md']) {

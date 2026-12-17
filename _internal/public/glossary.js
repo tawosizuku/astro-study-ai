@@ -49,13 +49,13 @@ const GLOSSARY = [
       },
       {
         term: 'フロントマター', en: '--- --- ',
-        summary: '`.astro` ファイルの**一番上**を `---` の行と `---` の行ではさんだ場所のこと。ここにはページを組み立てるときの準備（JavaScript）を書きます。**ここに書いた内容そのものはページには表示されません**（準備専用の部屋）。`import` や変数の定義をここに書きます。',
-        example: '---\n// ここがフロントマター（準備を書く所・画面には出ない）\nimport \'../styles/global.css\';\nconst name = \'太郎\';\n---\n<h1>{name}</h1>  ← ここから下が画面に出るHTML',
+        summary: '`.astro` ファイルの**一番上**を `---` の行と `---` の行ではさんだ場所のこと。ここにはページを組み立てるときの準備（JavaScript）を書きます。`import` や変数の定義をここに書きます。**ここに書いたコードが文字として画面に出ることはありません**が、読み込んだ CSS や用意した値は、下の HTML で使われてページに表れます。',
+        example: '---\n// ここがフロントマター（準備を書く所）\nimport \'../styles/global.css\';\nconst name = \'太郎\';\n---\n<h1>{name}</h1>  ← ここから下が画面に出るHTML',
       },
       {
         term: 'import（読み込み）', en: 'import',
         summary: 'ほかのファイル（CSSや部品）を**このページにつなぐ**1行。`import \'../styles/global.css\';` と書くと、そのCSSがページに効くようになります。先頭の `../` は「**1つ上のフォルダ**」の意味。`src/pages/index.astro` から見て1つ上＝`src/` の中の `styles/global.css` を指します。',
-        example: '---\nimport \'../styles/global.css\';        // CSSを読み込む\nimport Hero from \'../components/Hero.astro\';  // 部品を読み込む\n---',
+        example: '---\nimport \'../styles/global.css\';        // CSSを読み込む\nimport Header from \'../components/Header.astro\';  // 部品を読み込む\n---',
       },
       {
         term: 'テンプレート式', en: '{ }',
@@ -74,8 +74,8 @@ const GLOSSARY = [
       },
       {
         term: 'props（プロップス）', en: 'Astro.props',
-        summary: '部品に**外から値を渡す**しくみ。同じ部品を、渡す値を変えて何度でも使い回せます。たとえるなら、部品は「クッキーの型」、props は「どんな生地を入れるか」。型が同じでも中身を変えれば違うクッキーになります。\n\n① 呼ぶ側は属性で渡す → `<Hero name="太郎" />`\n② 受け取る側はフロントマターで `const { name } = Astro.props;`\n③ `{name}` と書けば画面に出る',
-        example: '// 呼ぶ側（index.astro）\n<Hero name="太郎" tagline="ようこそ！" />\n\n// 受け取る側（Hero.astro）\n---\nconst { name, tagline } = Astro.props;\n---\n<h1>{name}</h1>\n<p>{tagline}</p>',
+        summary: '部品に**外から値を渡す**しくみ。同じ部品を、渡す値を変えて何度でも使い回せます。たとえるなら、部品は「クッキーの型」、props は「どんな生地を入れるか」。型が同じでも中身を変えれば違うクッキーになります。\n\n① 呼ぶ側は属性で渡す → `<Btn title="About" />`\n② 受け取る側はフロントマターで `const { title } = Astro.props;`\n③ `{title}` と書けば画面に出る',
+        example: '// 呼ぶ側（index.astro）\n<Btn title="Worksを見る" href="/#works" />\n\n// 受け取る側（Btn.astro）\n---\nconst { title, href } = Astro.props;\n---\n<a href={href}>{title}</a>',
       },
       {
         term: 'スコープ付き <style>', en: '<style>',
