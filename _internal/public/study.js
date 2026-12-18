@@ -195,6 +195,9 @@ const addCopyButtons = (container) => {
 };
 
 // AIが手順の頭に「1.」などを付けてきても、画面の番号と二重にならないように外す
+// 「答えを見る」を出すかどうか（2026-12-17 から出さない）
+const SHOW_ANSWER_BOX = false;
+
 const cleanSteps = (steps) => (steps || []).map((t) => String(t).replace(/^\s*(?:\d+[.)．、）]|[①-⑳]|[-・*](?=\s))\s*/, '').trim()).filter(Boolean);
 
 const showProblem = (problem, generatedNote) => {
@@ -261,9 +264,11 @@ const showProblem = (problem, generatedNote) => {
   if (hideReference && showingReference) $('ref-toggle-btn').click();
 
   // 答えを見るボックス
+  // 2026-12-17 本人「答えを見るは消して」：AIに書かせず自分で書く（目的(3)）ため、答えのコードは見せない。
+  // 戻すときは SHOW_ANSWER_BOX を true にする
   const answerBox = $('answer-box');
   const answerCode = $('answer-code');
-  if (problem.answer) {
+  if (SHOW_ANSWER_BOX && problem.answer) {
     answerCode.textContent = problem.answer;
     answerBox.hidden = false;
     answerBox.open = false;
@@ -530,9 +535,9 @@ const showDetailedHint = async (box, problem, fixText, ai, token) => {
 
   // AIを使わずに確かめる単元（CSSは貼るだけ）は、手順どおりのCSSとHTMLが「答えを見る」にあるので、そこへ案内する
   if (!ai) {
-    body.textContent = problem.answer
+    body.textContent = SHOW_ANSWER_BOX && problem.answer
       ? '問題の下の「答えを見る」を開くと、CSSと、クラス名の付いたHTMLをそのままコピーできます。自分のファイルと1行ずつ見比べてください。'
-      : '上のヒントに出ているクラス名を、HTMLとCSSで1文字ずつ見比べてください。';
+      : '手順のCSSを、もう一度コピーして貼り直してください。そのうえで、上のヒントに出ているクラス名を、HTMLとCSSで1文字ずつ見比べてください。';
     return;
   }
 
