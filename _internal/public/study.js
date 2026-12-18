@@ -456,7 +456,7 @@ const renderRequiredFiles = () => {
   });
   const hint = document.createElement('p');
   hint.className = 'rf-hint';
-  hint.textContent = 'VS Codeのエクスプローラーで、この名前のとおりに作ってください（フォルダーも自分で作ります）。';
+  hint.textContent = 'エディターのエクスプローラーで、この名前のとおりに作ってください（フォルダーも自分で作ります）。';
   box.appendChild(hint);
 };
 
@@ -721,7 +721,7 @@ const onSubmit = async () => {
   }
   const missing = Object.keys(requiredFiles).filter((path) => !hasFile(path));
   if (missing.length) {
-    setStatus(`「${missing.join('、')}」がまだ作られていません。VS Code でそのファイルを作って、もう一度押してください。`);
+    setStatus(`「${missing.join('、')}」がまだ作られていません。エディターでそのファイルを作って、もう一度押してください。`);
     return;
   }
 
@@ -954,7 +954,7 @@ const generateReviewProblem = async () => {
       id: `gen-${Date.now()}`,
       title: generated.title,
       // 本編の単元と同じ「説明＋手順」の形で出す（2026-12-09）
-      concept: `この問題は **src/pages/review.astro**（右のプレビューの /review）を直す問題です。VS Code でそのファイルを開いて書き換えましょう。\n\n${generated.concept}`,
+      concept: `この問題は **src/pages/review.astro**（右のプレビューの /review）を直す問題です。エディターでそのファイルを開いて書き換えましょう。\n\n${generated.concept}`,
       steps: cleanSteps(generated.steps),
       starter: { files: { 'src/pages/review.astro': reviewCode }, newFiles: {} },
       previewPath: '/review',
@@ -996,7 +996,7 @@ const applyVsCodeAnswer = (answer) => {
   renderRequiredFiles();     // 「まだ／作成済み」の印が届いたファイルに追従する
   renderAnswerInfo();
   const count = Object.keys(answerFiles).length;
-  setStatus(`VS Codeから解答が届きました（${count}ファイル）。「提出して、みてもらう」を押すと採点します。`);
+  setStatus(`エディターから解答が届きました（${count}ファイル）。「提出して、みてもらう」を押すと採点します。`);
 };
 
 const watchVsCodeAnswer = () => {
@@ -1214,7 +1214,7 @@ const generateExhibitReviewProblem = async () => {
     $('result-empty').hidden = false;
     hideRescue();
     stopTimer();
-    setStatus('苦手問題を出題しました。VS Code で書いて保存し、「提出する」を押してください。');
+    setStatus('苦手問題を出題しました。エディターで書いて保存し、「提出する」を押してください。');
   } catch (e) {
     clearProblemGenerating();
     stopTimer();
@@ -1266,7 +1266,7 @@ const STUDY_TOUR_STEPS = [
   {
     target: '.card-problem',
     advance: 'button',
-    text: 'ここが問題です。「やること」を上から順に読みながら、VS Codeでコードを書いていきます。コードはボタンでコピーできます。',
+    text: 'ここが問題です。「やること」を上から順に読みながら、エディターで自分でコードを書いていきます。',
   },
   {
     target: '#ref-toggle-btn',

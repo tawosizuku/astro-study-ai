@@ -79,9 +79,29 @@ const childEnv = () => ({
 // 引数を引用符なしでつなぐため、「C:\Program Files\nodejs\npm.cmd」やユーザー名に空白のあるパスが
 // 途中で切れて失敗していた（2026-11-23 レビューで発見）。Windows のパスには " を使えないので、
 // 各要素を " で囲んだ1本のコマンド文字列にして渡す。Mac/Linux は shell を通さずそのまま渡す
-const spawnSpec = (cmd, args) => (process.platform === 'win32'
-  ? [[cmd, ...args].map((a) => `"${a}"`).join(' '), [], true]
-  : [cmd, args, false]);
+// ただしコマンドが「code」のような名前だけのときは囲まない。Windows では PATH から探す .cmd を " で囲んで
+// 呼ぶと、その .cmd の中の %~dp0（自分の置き場所）が今いるフォルダ（_internal）にずれる。VS Code や Cursor の
+// code.cmd は %~dp0 から本体（Code.exe / Cursor.exe）を探すので「_internal\..\..\..\Cursor.exe は
+// コマンドとして認識されていません」で開けなかった（2026-12-18 Windows で本人が確認）
+const spawnSpec = (cmd, args) => {
+  if (process.platform !== 'win32') return [cmd, args, false];
+  const q = (a) => `"${a}"`;
+  const head = /[\\/\s]/.test(cmd) ? q(cmd) : cmd;
+  return [[head, ...args.map(q)].join(' '), [], true];
+};
+
+// Windows で VS Code / Cursor がふつう入る場所の CLI（.cmd）。PATH の「code」が Cursor を指していることがあり
+// （Cursor は code コマンドも入れる）、VS Code を選んだのに Cursor が呼ばれていたので、場所を指定して先に試す
+const winEditorClis = (isCursor) => {
+  if (process.platform !== 'win32') return [];
+  const local = process.env.LOCALAPPDATA || '';
+  const pf = [process.env.ProgramFiles, process.env['ProgramFiles(x86)']].filter(Boolean);
+  const list = isCursor
+    ? [path.join(local, 'Programs', 'cursor', 'resources', 'app', 'bin', 'cursor.cmd')]
+    : [path.join(local, 'Programs', 'Microsoft VS Code', 'bin', 'code.cmd'),
+       ...pf.map((d) => path.join(d, 'Microsoft VS Code', 'bin', 'code.cmd'))];
+  return list.filter((f) => { try { return fs.existsSync(f); } catch { return false; } });
+};
 
 // エディターを開いたついでに、Astro の公式拡張（.astro に色が付き、書き間違いも教えてくれる）を入れる。
 // 以前は「右下の『インストール』を押してください」と案内していたが、押してもらう手間をなくした（2026-12-17）。
@@ -98,6 +118,7 @@ const installAstroExtension = (isCursor) => {
       if (fs.existsSync(cli)) candidates.push(cli);
     }
   }
+  candidates.push(...winEditorClis(isCursor));
   candidates.push(cliName);
   const tryNext = (i) => {
     if (i >= candidates.length) { console.warn('Astro 拡張を自動で入れられませんでした（エディターの CLI が見つからない）'); return; }
@@ -746,7 +767,8 @@ const handleApi = async (req, res, url) => {
     const attempts = process.platform === 'darwin'
       ? [{ cmd: 'open', args: ['-a', appName, workspacePath] },
          { cmd: cliName, args: [workspacePath] }]
-      : [{ cmd: cliName, args: [workspacePath] }];
+      : [...winEditorClis(isCursor).map((cli) => ({ cmd: cli, args: [workspacePath] })),
+         { cmd: cliName, args: [workspacePath] }];
 
     const tryOpen = ({ cmd: name, args: list }) => new Promise((resolve) => {
       let settled = false;

@@ -44,6 +44,15 @@ const setupReset = () => {
   });
 };
 
+// はじめの準備（作る場所・使うAI）を出す入れもの。どちらかが出ているあいだだけ画面の真ん中に出す
+const updateSetupOverlay = () => {
+  const overlay = $('setup-overlay');
+  if (!overlay) return;
+  const open = !$('home-setup').hidden || !$('home-ai-setup').hidden;
+  overlay.hidden = !open;
+  document.body.classList.toggle('is-setup-open', open);
+};
+
 // プロジェクトの置き場所。決まっていなければ指定画面を出し、決まっていれば場所を見せる。
 // 決め打ちの workspace/my-portfolio をやめたので、最初にここを通らないと何も始まらない
 const setupWorkspace = async () => {
@@ -58,6 +67,7 @@ const setupWorkspace = async () => {
     where.hidden = false;
     cards.hidden = false;
     $('home-where-path').textContent = dir;
+    updateSetupOverlay();
   };
 
   let state = { ready: false, portfolioDir: null };
@@ -70,6 +80,8 @@ const setupWorkspace = async () => {
     cards.hidden = true;   // 場所が決まるまで先に進ませない
     // 初期値はこのアプリのフォルダ（astro-study-ai/）の中。そのまま「ここに作る」を押せばよい（2026-11-23）
     if (!input.value) input.value = state.suggestedDir || '~/Desktop/my-portfolio';
+    updateSetupOverlay();
+    $('setup-create-btn').focus();
   };
 
   showSetup();
@@ -150,21 +162,21 @@ const TOUR_STEPS = [
   {
     target: '.hub-card[data-target="history"]',
     blockDefault: true,
-    text: '直前に解いた問題が出ます。前回の続きから始めたいときの目印になります。ひとつ前の「苦手ノート」と同じページにつながっています。',
+    text: '直前に解いた問題が出ます。前回の続きから始めたいときの目印になります。',
   },
   {
     target: '.mainnav a[href="glossary.html"]',
     blockDefault: true,
-    text: '知らない言葉が出てきたら用語集を見てください。Astroの用語をやさしい言葉で説明しています。',
+    text: '知らない言葉が出てきたら用語集を見てください。',
   },
   {
     target: '#home-where',
     blockDefault: true,
-    text: 'ここが、いまあなたのファイルが置いてある場所です。コードはこのフォルダの中に、VS Codeで書いていきます。',
+    text: 'ここが、いまあなたのファイルが置いてある場所です。コードはこのフォルダの中に、エディターで書いていきます。',
   },
   {
     target: '#home-open-editor',
-    text: 'この「エディターで開く」を押すと、そのフォルダがVS Codeで開きます。押してみましょう。',
+    text: 'この「エディターで開く」を押すと、そのフォルダがエディターで開きます。押してみましょう。',
   },
   {
     text: '案内はここまでです。「学習の道のり」から、さっそく1問目を始めてみましょう！',
@@ -187,12 +199,12 @@ const maybeStartTour = () => {
 // これを選ばなくても使えるので、hub-cardsは隠さない（スキップもできる）
 const AI_CHOICE_MADE_KEY = 'aiChoiceMade';
 
-const setupAiChoice = async () => {
+const setupAiChoice = () => new Promise((resolveDone) => {
   const section = $('home-ai-setup');
-  if (!section) return;
+  if (!section) { resolveDone(); return; }
   try {
-    if (localStorage.getItem(AI_CHOICE_MADE_KEY) === '1') return;
-  } catch { return; }
+    if (localStorage.getItem(AI_CHOICE_MADE_KEY) === '1') { resolveDone(); return; }
+  } catch { resolveDone(); return; }
 
   const geminiRadio = $('ai-setup-gemini-radio');
   const claudeRadio = $('ai-setup-claude-radio');
@@ -202,6 +214,7 @@ const setupAiChoice = async () => {
   try { geminiKeyInput.value = localStorage.getItem('geminiKey') || ''; } catch { /* ignore */ }
 
   section.hidden = false;
+  updateSetupOverlay();
   geminiRadio.checked = true; // claudeの検出が終わるまでの既定
 
   // 検出が終わる前にユーザーが自分でどちらかを選んでいたら、その選択を上書きしない
@@ -229,6 +242,8 @@ const setupAiChoice = async () => {
       localStorage.setItem(AI_CHOICE_MADE_KEY, '1');
     } catch { /* ignore */ }
     section.hidden = true;
+    updateSetupOverlay();
+    resolveDone();
   };
 
   $('ai-setup-save-btn').addEventListener('click', () => {
@@ -243,7 +258,7 @@ const setupAiChoice = async () => {
   });
 
   $('ai-setup-skip-btn').addEventListener('click', () => finish(false, null));
-};
+});
 
 const setupOpenEditor = () => {
   const btn = $('home-open-editor');
@@ -273,7 +288,6 @@ const setupOpenEditor = () => {
 window.onAuthReady = () => {
   setupOpenEditor();
   const workspaceReady = setupWorkspace();
-  setupAiChoice();
   setupReset();
   getState()
     .then(async (state) => {
@@ -281,7 +295,11 @@ window.onAuthReady = () => {
       if (!state.memory?.history?.length) $('home-greeting').textContent = 'ようこそ！';
       // 作業フォルダが無いと練習問題を置けないので、場所が決まっているときだけ苦手の帯を出す
       const ws = await workspaceReady.catch(() => ({ ready: false }));
-      if (ws?.ready) renderWeakCallout($('weak-callout'), state.memory);
+      if (ws?.ready) {
+        renderWeakCallout($('weak-callout'), state.memory);
+        // 作る場所が決まってから、使うAIを選んでもらう（2つを同時に出さない）
+        await setupAiChoice();
+      }
       maybeStartTour();
     })
     .catch((e) => { $('home-greeting').textContent = `エラー: ${e.message}`; });
