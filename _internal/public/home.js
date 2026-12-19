@@ -31,6 +31,9 @@ const setupReset = () => {
         localStorage.removeItem('roadmapTourSeen');
         localStorage.removeItem('notebookTourSeen');
         localStorage.removeItem('studyTourSeen');
+        // 次の人にも「はじめに」の「まずはここから」を出す（2026-12-18、試用で人が入れかわるため）。
+        // 使うAIの選択はそのPCの設定なので消さない
+        localStorage.removeItem('aboutSeen');
       } catch { /* 使えなくても困らない */ }
       status.textContent = data.removed
         ? `${data.removed} を削除しました。読み込み直します…`

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>プレビュー | Astro学習支援AI</title>
+<title>プレビュー</title>
 <link rel="stylesheet" href="style.css" />
 </head>
 <body class="study-page">
@@ -42,7 +42,7 @@
     heading.textContent = showingReference ? '完成イメージ' : 'プレビュー';
     toggleBtn.textContent = showingReference ? '自分のコード' : '完成イメージ';
     toggleBtn.classList.toggle('is-active', showingReference);
-    document.title = (showingReference ? '完成イメージ' : 'プレビュー') + ' | Astro学習支援AI';
+    document.title = (showingReference ? '完成イメージ' : 'プレビュー');
   };
 
   toggleBtn.addEventListener('click', () => {

@@ -54,7 +54,7 @@ const NOTEBOOK_TOUR_SEEN_KEY = 'notebookTourSeen';
 const NOTEBOOK_TOUR_STEPS = [
   {
     target: '#progress',
-    text: 'ここが「苦手ノート」のページです。クリアした単元の数、いま覚えている苦手の数、挑戦した回数がひと目で分かります。',
+    text: 'ここが「苦手ノート」のページです。クリアした単元の数、残っている苦手の数、挑戦した回数がひと目で分かります。',
   },
   {
     target: '#weak-section',

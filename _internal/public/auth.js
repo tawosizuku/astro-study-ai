@@ -27,7 +27,7 @@ const buildGate = () => {
   gate.innerHTML = [
     '<div class="auth-gate-card">',
     '<span class="brand-mark" aria-hidden="true"></span>',
-    '<h1>Astro学習支援AI</h1>',
+    '<h1>ログイン</h1>',
     '<p>学習の記録はGoogleアカウントごとに保存されます。ログインして始めましょう。</p>',
     '<p class="auth-gate-note">はじめての方も同じボタンから始められます（アカウントは自動で作成されます）。</p>',
     '<div class="auth-gate-btn" id="google-signin-button"></div>',

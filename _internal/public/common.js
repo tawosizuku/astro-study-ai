@@ -22,7 +22,7 @@ const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[c]));
 
-// ナビの「苦手ノート」に、いま覚えている苦手の件数を出す（0件なら出さない）。
+// ナビの「苦手ノート」に、残っている苦手の件数を出す（0件なら出さない）。
 // 苦手ノートへの入口がナビの文字だけで目に入りにくかった（2026-12-01 本人）
 const setNotebookBadge = (memory) => {
   const count = Object.keys(memory?.weaknesses || {}).length;
